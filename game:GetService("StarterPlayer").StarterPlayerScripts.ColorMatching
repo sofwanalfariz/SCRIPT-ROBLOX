@@ -1,0 +1,5493 @@
+-- Script Path: game:GetService("StarterPlayer").StarterPlayerScripts.ColorMatching
+-- Took 0.16s to decompile.
+-- Executor: Potassium (v2.7.6)
+
+-- Decompiled with Potassium's decompiler.
+
+local Players = game:GetService("Players");
+local UserInputService = game:GetService("UserInputService");
+local RunService = game:GetService("RunService");
+local AssetService = game:GetService("AssetService");
+local TweenService = game:GetService("TweenService");
+local LocalPlayer = Players.LocalPlayer;
+local ScreenGui = Instance.new("ScreenGui");
+ScreenGui.Name = "ColorMatching";
+ScreenGui.ResetOnSpawn = false;
+ScreenGui.IgnoreGuiInset = true;
+ScreenGui.ScreenInsets = Enum.ScreenInsets.None;
+ScreenGui.DisplayOrder = 20;
+ScreenGui.Parent = LocalPlayer:WaitForChild("PlayerGui");
+local Vector2_new = Vector2.new;
+local UDim2_fromOffset = UDim2.fromOffset;
+local Color3_fromRGB = Color3.fromRGB;
+local u1 = Color3_fromRGB(255, 255, 255);
+local u2 = Color3_fromRGB(40, 38, 44);
+local u3 = Color3_fromRGB(115, 112, 113);
+
+local function ease(p4, p5, p6) -- Line: 19
+    -- upvalues: TweenService (copy)
+    TweenService:Create(p4, TweenInfo.new(p5, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), p6):Play();
+end;
+
+local function box(p7, p8, p9, p10, p11, p12, p13, p14, p15) -- Line: 22
+    -- upvalues: UDim2_fromOffset (copy)
+    local v16 = {
+        BorderSizePixel = 0,
+        Position = UDim2_fromOffset(p8, p9),
+        Size = UDim2_fromOffset(p10, p11),
+        BackgroundColor3 = p12,
+        ZIndex = p14 or 1
+    };
+    local Instance_new_ret = Instance.new(p15 and "TextButton" or "Frame");
+
+    for i, v in v16 do
+        Instance_new_ret[i] = v;
+    end;
+
+    Instance_new_ret.Parent = p7;
+
+    if p15 then
+        Instance_new_ret.Text = "";
+    end;
+
+    if p13 then
+        local v17 = {
+            CornerRadius = UDim.new(0, p13)
+        };
+        local UICorner = Instance.new("UICorner");
+
+        for i, v in v17 do
+            UICorner[i] = v;
+        end;
+
+        UICorner.Parent = Instance_new_ret;
+    end;
+
+    return Instance_new_ret;
+end;
+
+local function label(p18, p19, p20, p21, p22, p23, p24, p25, p26, p27) -- Line: 28
+    -- upvalues: UDim2_fromOffset (copy)
+    local v28 = {
+        BackgroundTransparency = 1,
+        Text = p19,
+        Position = UDim2_fromOffset(p20, p21),
+        Size = UDim2_fromOffset(p22, p23),
+        Font = p26 and Enum.Font.GothamBold or Enum.Font.GothamMedium,
+        TextColor3 = p25,
+        TextSize = p24,
+        TextXAlignment = p27 and Enum.TextXAlignment.Left or Enum.TextXAlignment.Center,
+        ZIndex = p18.ZIndex + 1
+    };
+    local TextLabel = Instance.new("TextLabel");
+
+    for i, v in v28 do
+        TextLabel[i] = v;
+    end;
+
+    TextLabel.Parent = p18;
+
+    return TextLabel;
+end;
+
+local v29 = {
+    BorderSizePixel = 0,
+    ZIndex = 1,
+    Position = UDim2_fromOffset(0, 0),
+    Size = UDim2_fromOffset(1, 1),
+    BackgroundColor3 = u1
+};
+local Frame = Instance.new("Frame");
+
+local function card(p30, p31, p32, p33, p34, p35) -- Line: 34
+    -- upvalues: box (copy), u2 (copy), u1 (copy)
+    for i = 1, 4 do
+        box(p30, p31 - i * 2, p32 + 5 - i, p33 + i * 4, p34 + i * 3, u2, 16, p35).BackgroundTransparency = 0.967;
+        local _ = i;
+    end;
+
+    return box(p30, p31, p32, p33, p34, u1, 15, p35 + 1);
+end;
+
+local function button(p36, p37, u38, u39, p40, p41, p42, u43) -- Line: 38
+    -- upvalues: box (copy), Color3_fromRGB (copy), u1 (copy), label (copy), u2 (copy), UDim2_fromOffset (copy), TweenService (copy)
+    local v44 = p36.ZIndex + 2;
+    local v45 = box(p36, u38, u39 + 3, p40, p41, p42 and Color3_fromRGB(208, 151, 35) or Color3_fromRGB(215, 211, 205), 11, v44);
+    local u46 = box(p36, u38, u39, p40, p41, u1, 11, v44 + 1, true);
+    u46.Name = p37;
+
+    if p42 then
+        local v47 = Color3_fromRGB(255, 223, 119);
+        local v48, v49 = Color3_fromRGB(247, 188, 57);
+        local v50 = {
+            Color = ColorSequence.new(v47, v48),
+            Rotation = v49 or 90
+        };
+        local UIGradient = Instance.new("UIGradient");
+
+        for i, v in v50 do
+            UIGradient[i] = v;
+        end;
+
+        UIGradient.Parent = u46;
+    end;
+
+    local v51 = label(u46, p37, 0, 0, p40, p41, 16, u2, true);
+    u46.Activated:Connect(function() -- Line: 45
+        -- upvalues: u46 (copy), UDim2_fromOffset (ref), u38 (copy), u39 (copy), TweenService (ref), u43 (copy)
+        u46.Position = UDim2_fromOffset(u38, u39 + 3);
+        local v52 = {
+            Position = UDim2_fromOffset(u38, u39)
+        };
+        TweenService:Create(u46, TweenInfo.new(0.14, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v52):Play();
+        u43();
+    end);
+
+    return u46, v51, v45;
+end;
+
+local function make(p53, p54, p55) -- Line: 15
+    local Instance_new_ret = Instance.new(p53);
+
+    for i, v in p55 do
+        Instance_new_ret[i] = v;
+    end;
+
+    Instance_new_ret.Parent = p54;
+
+    return Instance_new_ret;
+end;
+
+local function shade(p56, p57, p58, p59) -- Line: 31
+    local v60 = {
+        Color = ColorSequence.new(p57, p58),
+        Rotation = p59 or 90
+    };
+    local UIGradient = Instance.new("UIGradient");
+
+    for i, v in v60 do
+        UIGradient[i] = v;
+    end;
+
+    UIGradient.Parent = p56;
+
+    return UIGradient;
+end;
+
+for i, v in v29 do
+    Frame[i] = v;
+end;
+
+Frame.Parent = ScreenGui;
+Frame.Size = UDim2.fromScale(1, 1);
+local ReplicatedStorage = game:GetService("ReplicatedStorage");
+local u61 = {
+    remote = ReplicatedStorage:WaitForChild("PaintDuel")
+};
+local v62 = {
+    BorderSizePixel = 0,
+    ZIndex = 2,
+    Position = UDim2_fromOffset(0, 0),
+    Size = UDim2_fromOffset(0, 0),
+    BackgroundColor3 = u1
+};
+local Frame2 = Instance.new("Frame");
+
+for i, v in v62 do
+    Frame2[i] = v;
+end;
+
+Frame2.Parent = Frame;
+local v63 = {
+    BorderSizePixel = 0,
+    ZIndex = 2,
+    Position = UDim2_fromOffset(0, 0),
+    Size = UDim2_fromOffset(0, 0),
+    BackgroundColor3 = u1
+};
+local Frame3 = Instance.new("Frame");
+
+for i, v in v63 do
+    Frame3[i] = v;
+end;
+
+Frame3.Parent = Frame;
+local v64 = {
+    BorderSizePixel = 0,
+    ZIndex = 2,
+    Position = UDim2_fromOffset(0, 0),
+    Size = UDim2_fromOffset(720, 780),
+    BackgroundColor3 = u1
+};
+local Frame4 = Instance.new("Frame");
+
+for i, v in v64 do
+    Frame4[i] = v;
+end;
+
+Frame4.Parent = Frame2;
+local v65 = {
+    BorderSizePixel = 0,
+    ZIndex = 2,
+    Position = UDim2_fromOffset(0, 0),
+    Size = UDim2_fromOffset(720, 780),
+    BackgroundColor3 = u1
+};
+local Frame5 = Instance.new("Frame");
+
+for i, v in v65 do
+    Frame5[i] = v;
+end;
+
+Frame5.Parent = Frame3;
+Frame5.Visible = false;
+Frame5.Name = "Opponent";
+local UIScale = Instance.new("UIScale");
+
+for i, v in {} do
+    UIScale[i] = v;
+end;
+
+UIScale.Parent = Frame4;
+local UIScale2 = Instance.new("UIScale");
+
+for i, v in {} do
+    UIScale2[i] = v;
+end;
+
+UIScale2.Parent = Frame5;
+local v66 = Color3_fromRGB(46, 102, 211);
+local u67 = Color3_fromRGB(191, 48, 100);
+local v68 = {
+    BorderSizePixel = 0,
+    ZIndex = 40,
+    Position = UDim2_fromOffset(0, 0),
+    Size = UDim2_fromOffset(4, 0),
+    BackgroundColor3 = u2
+};
+local Frame6 = Instance.new("Frame");
+
+for i, v in v68 do
+    Frame6[i] = v;
+end;
+
+Frame6.Parent = Frame;
+Frame6.AnchorPoint = Vector2_new(0.5, 0.5);
+Frame6.Position = UDim2.fromScale(0.5, 0.5);
+local v69 = box(Frame6, 0, 0, 38, 38, u2, 19, 41);
+v69.AnchorPoint = Vector2_new(0.5, 0.5);
+v69.Position = UDim2.fromScale(0.5, 0.5);
+label(v69, "VS", 0, 0, 38, 38, 14, u1, true);
+local v70 = {
+    BorderSizePixel = 0,
+    ZIndex = 8,
+    Position = UDim2_fromOffset(0, 0),
+    Size = UDim2_fromOffset(0, 0),
+    BackgroundColor3 = v66
+};
+local Frame7 = Instance.new("Frame");
+
+for i, v in v70 do
+    Frame7[i] = v;
+end;
+
+Frame7.Parent = Frame2;
+local v71 = {
+    BorderSizePixel = 0,
+    ZIndex = 8,
+    Position = UDim2_fromOffset(0, 0),
+    Size = UDim2_fromOffset(0, 0),
+    BackgroundColor3 = u67
+};
+local Frame8 = Instance.new("Frame");
+
+for i, v in v71 do
+    Frame8[i] = v;
+end;
+
+Frame8.Parent = Frame3;
+
+for _, v in { Frame2, Frame3 } do
+    v.ClipsDescendants = true;
+end;
+
+for _, v in { Frame7, Frame8 } do
+    v.Size = UDim2.new(1, 0, 0, 5);
+end;
+
+Frame4.AnchorPoint = Vector2_new(0.5, 0.5);
+Frame5.AnchorPoint = Vector2_new(0.5, 0.5);
+
+local function resize() -- Line: 72
+    -- upvalues: Frame (copy), Frame5 (copy), Frame2 (copy), Frame3 (copy), Frame7 (copy), Frame6 (copy), UIScale (copy), UIScale2 (copy), Frame4 (copy)
+    local AbsoluteSize = Frame.AbsoluteSize;
+    local Visible = Frame5.Visible;
+    local v72;
+
+    if Visible then
+        v72 = AbsoluteSize.X < AbsoluteSize.Y;
+    else
+        v72 = Visible;
+    end;
+
+    local v73 = Visible and not v72 and 0.5 or 1;
+    local v74 = v72 and 0.5 or 1;
+    Frame2.Size = UDim2.fromScale(v73, v74);
+    Frame3.Size = Frame2.Size;
+    Frame2.Position = UDim2.fromScale(0, v72 and 0.5 or 0);
+    Frame3.Position = UDim2.fromScale(v72 and 0 or 0.5, 0);
+    Frame3.Visible = Visible;
+    Frame7.Visible = Visible;
+    Frame6.Visible = Visible;
+    Frame6.Size = v72 and UDim2.new(1, 0, 0, 4) or UDim2.new(0, 4, 1, 0);
+    local v75 = v72 and 38 or (Visible and AbsoluteSize.Y > 700 and 58 or 44);
+    local math_min_ret = math.min((v73 * AbsoluteSize.X - (Visible and 42 or 24)) / 720, (v74 * AbsoluteSize.Y - v75 - 14) / 780);
+    UIScale.Scale = math.max(0.05, math_min_ret);
+    UIScale2.Scale = UIScale.Scale;
+    Frame4.Position = UDim2.new(0.5, 0, 0.5, v72 and 7 or v75 / 2);
+    Frame5.Position = UDim2.new(0.5, 0, 0.5, v72 and 10 or v75 / 2);
+end;
+
+Frame:GetPropertyChangedSignal("AbsoluteSize"):Connect(resize);
+resize();
+local AudioDeviceOutput = Instance.new("AudioDeviceOutput");
+
+for i, v in {
+    Player = LocalPlayer
+} do
+    AudioDeviceOutput[i] = v;
+end;
+
+AudioDeviceOutput.Parent = ScreenGui;
+local u76 = {};
+
+for i = 1, 8 do
+    local v77 = {
+        Asset = "rbxasset://sounds/" .. (i <= 4 and "action_footsteps_plastic.mp3" or "volume_slider.ogg")
+    };
+    local AudioPlayer = Instance.new("AudioPlayer");
+
+    for i2, v in v77 do
+        AudioPlayer[i2] = v;
+    end;
+
+    AudioPlayer.Parent = ScreenGui;
+    local Wire = Instance.new("Wire");
+
+    for i2, v in {
+        SourceInstance = AudioPlayer,
+        TargetInstance = AudioDeviceOutput
+    } do
+        Wire[i2] = v;
+    end;
+
+    Wire.Parent = AudioPlayer;
+    u76[i] = AudioPlayer;
+end;
+
+local u78 = 0;
+
+local function play(p79, p80, p81) -- Line: 99
+    -- upvalues: u78 (ref), u76 (copy)
+    u78 = u78 % 4 + 1;
+    local u82 = u76[u78 + (p79 and 4 or 0)];
+    u82:Stop();
+    u82.TimePosition = 0;
+    u82.PlaybackSpeed = p81 or (p79 or 2.7 + math.random() * 0.55);
+    u82.Volume = p80;
+    u82:Play();
+
+    if not p79 then
+        task.delay(0.068, function() -- Line: 103
+            -- upvalues: u82 (copy)
+            u82:Stop();
+        end);
+    end;
+end;
+
+local u83 = {};
+
+for _, v in { "Drop", "Done", "Stir", "Reveal" } do
+    local Attribute = script:GetAttribute(v);
+
+    if Attribute and Attribute ~= "" then
+        local v84 = {
+            Volume = 0.45,
+            Asset = Attribute,
+            Looping = v == "Stir"
+        };
+        local AudioPlayer = Instance.new("AudioPlayer");
+
+        for i, v2 in v84 do
+            AudioPlayer[i] = v2;
+        end;
+
+        AudioPlayer.Parent = ScreenGui;
+        local Wire = Instance.new("Wire");
+
+        for i, v2 in {
+            SourceInstance = AudioPlayer,
+            TargetInstance = AudioDeviceOutput
+        } do
+            Wire[i] = v2;
+        end;
+
+        Wire.Parent = AudioPlayer;
+        u83[v] = AudioPlayer;
+    end;
+end;
+
+local function effect(p85) -- Line: 114
+    -- upvalues: u83 (copy)
+    local v86 = u83[p85];
+
+    if not (v86 and v86.IsReady) then
+        return false;
+    end;
+
+    if p85 ~= "Stir" or not v86.IsPlaying then
+        v86.TimePosition = 0;
+        v86:Play();
+    end;
+
+    return true;
+end;
+
+local math_clamp = math.clamp;
+
+local function px(p87, p88, p89, p90, p91, p92) -- Line: 134
+    -- upvalues: math_clamp (copy)
+    local v93 = math_clamp(p89, 0, 255);
+    local math_floor_ret = math.floor(v93);
+    local v94 = math_clamp(p90, 0, 255);
+    local v95 = math_floor_ret + math.floor(v94) * 256;
+    local v96 = math_clamp(p91, 0, 255);
+    local v97 = v95 + math.floor(v96) * 65536;
+    local v98 = math_clamp(p92, 0, 255);
+    local v99 = v97 + math.floor(v98) * 16777216;
+    buffer.writeu32(p87, p88, v99);
+end;
+
+local PaintLibrary = require(ReplicatedStorage:WaitForChild("PaintLibrary"));
+local PaintRecords = ReplicatedStorage:WaitForChild("PaintRecords");
+local table_clone_ret = table.clone(PaintLibrary.targets);
+local u100 = #table_clone_ret;
+
+local function raster(p101, p102) -- Line: 137
+    -- upvalues: math_clamp (copy), Vector2_new (copy)
+    local X = p101.Size.X;
+    local Y = p101.Size.Y;
+    local buffer_create_ret = buffer.create(X * Y * 4);
+
+    for i = 0, Y - 1 do
+        local v103 = i;
+
+        for i2 = 0, X - 1 do
+            local v104, v105, v106, v107 = p102(i2, v103);
+            local v108;
+
+            if v104 then
+                local v109 = math_clamp(v104, 0, 255);
+                local math_floor_ret = math.floor(v109);
+                local v110 = math_clamp(v105, 0, 255);
+                local v111 = math_floor_ret + math.floor(v110) * 256;
+                local v112 = math_clamp(v106, 0, 255);
+                local v113 = v111 + math.floor(v112) * 65536;
+                local v114 = math_clamp(v107 or 255, 0, 255);
+                local v115 = v113 + math.floor(v114) * 16777216;
+                buffer.writeu32(buffer_create_ret, (v103 * X + i2) * 4, v115);
+                v108 = i2;
+            else
+                v108 = i2;
+            end;
+        end;
+    end;
+
+    p101:WritePixelsBuffer(Vector2_new(0, 0), p101.Size, buffer_create_ret);
+end;
+
+local function image(p116, p117, p118, p119, p120, p121, p122, p123) -- Line: 127
+    -- upvalues: AssetService (copy), Vector2_new (copy), UDim2_fromOffset (copy)
+    local v124 = AssetService:CreateEditableImage({
+        Size = Vector2_new(p121, p122)
+    });
+    assert(v124, "Image memory unavailable");
+    local v125 = {
+        BackgroundTransparency = 1,
+        Position = UDim2_fromOffset(p117, p118),
+        Size = UDim2_fromOffset(p119, p120),
+        ImageContent = Content.fromObject(v124),
+        ZIndex = p123
+    };
+    local ImageLabel = Instance.new("ImageLabel");
+
+    for i, v in v125 do
+        ImageLabel[i] = v;
+    end;
+
+    ImageLabel.Parent = p116;
+
+    return v124, ImageLabel;
+end;
+
+local function chime() -- Line: 122
+    -- upvalues: u83 (copy), play (copy)
+    local Reveal = u83.Reveal;
+    local v126;
+
+    if Reveal and Reveal.IsReady then
+        Reveal.TimePosition = 0;
+        Reveal:Play();
+        v126 = true;
+    else
+        v126 = false;
+    end;
+
+    if v126 then
+        return;
+    end;
+
+    for i, v in { 1.25, 1.669, 2.102, 2.5 } do
+        task.delay((i - 1) * 0.07, function() -- Line: 124
+            -- upvalues: play (ref), v (copy)
+            play(v, 0.4);
+        end);
+    end;
+end;
+
+for i, v in PaintLibrary.winter do
+    table_clone_ret[i] = v;
+end;
+
+local paints = PaintLibrary.paints;
+local v127 = card(Frame4, 0, 124, 720, 464, 3);
+v127:SetAttribute("KeepLight", true);
+local v128 = {
+    BorderSizePixel = 0,
+    ZIndex = 3,
+    Position = UDim2_fromOffset(0, 124),
+    Size = UDim2_fromOffset(720, 464),
+    BackgroundColor3 = u1
+};
+local Frame9 = Instance.new("Frame");
+local u129 = 0;
+local u130 = 0;
+local u131 = 0;
+local u132 = 1;
+local u133 = false;
+local u134 = 0;
+local u135 = false;
+local u136 = 1;
+local u137 = {};
+local u138 = nil;
+local u139 = {};
+local u140 = Vector3.new(0, 0, 0);
+local u141 = 0;
+local u142 = nil;
+local u143 = true;
+local u144 = 0;
+local u145 = {};
+local u146 = {};
+local u147 = 0;
+local u148 = "Session only";
+
+for i, v in v128 do
+    Frame9[i] = v;
+end;
+
+Frame9.Parent = Frame4;
+Frame9.Name = "RoundSlide";
+Frame9.BackgroundTransparency = 1;
+
+for _, child in Frame4:GetChildren() do
+    if child == v127 or child:IsA("Frame") and (child ~= Frame9 and (child.ZIndex == 3 and (child.BackgroundTransparency > 0.96 and (child.Size.X.Offset > 720 and (child.Size.Y.Offset >= 464 and child.Size.Y.Offset <= 476))))) then
+        child.Position = child.Position - UDim2_fromOffset(0, 124);
+        child.Parent = Frame9;
+    end;
+end;
+
+local v149, u150 = image(v127, 0, 0, 720, 464, 540, 348, 6);
+u150.Name = "PaintSurface";
+u150.Active = true;
+local u151 = box(v127, 500, 130, 92, 92, u1, 0, 7);
+u151:SetAttribute("Paint", true);
+local u152 = card(Frame4, 0, 41, 720, 74, 7);
+local u153 = box(u152, 13, 11, 52, 52, u1, 9, 10);
+u153:SetAttribute("Paint", true);
+label(u152, "MAKE THIS COLOR", 80, 9, 190, 14, 11, u3, true, true);
+local u154 = label(u152, "", 80, 23, 310, 28, 21, u2, true, true);
+local u155 = label(u152, "", 80, 50, 180, 16, 12, u3, false, true);
+local u156 = label(u152, "", 539, 18, 161, 39, 15, u3, true);
+local u157, u158 = image(Frame4, 0, 0, 90, 221, 90, 221, 24);
+u158.Visible = false;
+raster(u157, function(p159, p160) -- Line: 186
+    -- upvalues: math_clamp (copy)
+    local v161 = p160 / 87;
+    local v162 = 0;
+
+    if p160 < 87 then
+        v162 = math.sin(3.141592653589793 * v161) ^ 0.86 * 14 * (0.7 + 0.66 * v161) + 0.6;
+    elseif p160 < 122 then
+        v162 = 2.3;
+    elseif p160 < 137 then
+        v162 = 5.5;
+    elseif p160 < 215 then
+        v162 = math.sin((p160 - 137) / 78 * 3.141592653589793) * 2.6 + 6;
+    end;
+
+    local v163 = 19 + p160 * 0.236 + math.sin(v161 * 3.141592653589793) * 2;
+    local v164 = (p159 - v163) / math.max(0.1, v162);
+
+    if math.abs(v164) <= 1 and v162 ~= 0 then
+        if p160 < 137 then
+            local v165 = math.cos(v164 * 4 + v161 * 3) * 74 + 151 + math.exp(-((v164 + 0.3) * 10) ^ 2) * 63 - math.abs(v164) ^ 10 * 74;
+
+            return v165 * 0.94, v165, v165 * 1.04 + 6;
+        end;
+
+        local v166 = 45 + 97 * (1 - v164 * v164) + math.sin(v164 * 19 + v161) * 17 + math.exp(-((v164 + 0.36) * 7) ^ 2) * 72;
+
+        return v166, v166 * 0.56, v166 * 0.24;
+    end;
+
+    local v167 = math_clamp((v162 + 7 - math.abs(p159 - v163 - 8)) / 10, 0, 1) * 50;
+
+    if v162 > 0 then
+        return 45, 32, 28, v167;
+    end;
+end);
+local u168 = Color3_fromRGB(52, 47, 63);
+local u169 = false;
+local u170 = 0;
+local u171 = 0;
+local u172 = 0;
+local u173 = 0;
+local u174 = 0;
+local u175 = 0;
+u61.longest = 0;
+
+function u61.dailyId() -- Line: 210
+    -- upvalues: u61 (copy), u100 (copy)
+    local v176 = workspace:GetServerTimeNow() / 86400;
+    local math_floor_ret = math.floor(v176);
+
+    if u61.day ~= math_floor_ret then
+        u61.day = math_floor_ret;
+        u61.dayScore = nil;
+    end;
+
+    return (math_floor_ret * 97 + 53) % u100 + 1;
+end;
+
+local u177 = box(Frame4, 0, -6, 720, 43, u1, 15, 2);
+u177:SetAttribute("Flat", true);
+local v178 = label(u177, "Paint Pop!", 14, 0, 132, 43, 24, u168, true, true);
+v178.Font = Enum.Font.FredokaOne;
+local v179 = box(Frame4, 0, 598, 720, 100, u1, 18, 4);
+v179:SetAttribute("Flat", true);
+local u180 = label(v179, "0 / " .. u100, 12, 2, 180, 30, 22, u168, true);
+label(v179, "COLORS MASTERED", 12, 31, 180, 20, 12, u3, true);
+local u181 = label(v179, "", 5, 55, 195, 46, 14, u2, true);
+u181.TextWrapped = true;
+local u182 = label(v127, "Tap a color, then drag to mix", 25, 183, 415, 58, 21, Color3_fromRGB(156, 149, 173), true);
+label(v127, "TARGET", 484, 99, 124, 27, 12, u3, true);
+
+local function grade(p183) -- Line: 227
+    -- upvalues: PaintLibrary (copy), table_clone_ret (copy), u132 (ref)
+    return PaintLibrary.grade(p183, table_clone_ret[u132][2]);
+end;
+
+local function pending() -- Line: 228
+    -- upvalues: u129 (ref), u130 (ref), u131 (ref)
+    local v184;
+
+    if u129 > 0 then
+        v184 = u130 < u131;
+    else
+        v184 = false;
+    end;
+
+    return v184;
+end;
+
+local function feedback() -- Line: 229
+    -- upvalues: u182 (copy), u129 (ref), u180 (copy), u175 (ref), u100 (copy), u181 (copy), u130 (ref), u131 (ref), u61 (copy)
+    u182.Visible = u129 == 0;
+    u180.Text = u175 .. " / " .. u100;
+    local v185;
+
+    if u129 > 0 then
+        v185 = u130 < u131;
+    else
+        v185 = false;
+    end;
+
+    u181.Text = v185 and "Drag through the paint" or "";
+
+    if u61.hintStep then
+        u61.hintStep();
+    end;
+end;
+
+local ColorSequence_new_ret = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3_fromRGB(255, 87, 134)),
+    ColorSequenceKeypoint.new(0.18, Color3_fromRGB(255, 155, 73)),
+    ColorSequenceKeypoint.new(0.34, Color3_fromRGB(255, 226, 76)),
+    ColorSequenceKeypoint.new(0.52, Color3_fromRGB(102, 245, 156)),
+    ColorSequenceKeypoint.new(0.7, Color3_fromRGB(82, 218, 255)),
+    ColorSequenceKeypoint.new(0.86, Color3_fromRGB(158, 135, 255)),
+    ColorSequenceKeypoint.new(1, Color3_fromRGB(254, 111, 225))
+});
+local v186 = {
+    BorderSizePixel = 0,
+    ZIndex = 11,
+    Position = UDim2_fromOffset(535, 4),
+    Size = UDim2_fromOffset(162, 55),
+    BackgroundColor3 = u1
+};
+local Frame10 = Instance.new("Frame");
+local u187 = {};
+local u188 = nil;
+local u189 = nil;
+
+for i, v in v186 do
+    Frame10[i] = v;
+end;
+
+Frame10.Parent = v179;
+u61.hintWrap = Frame10;
+Frame10.BackgroundTransparency = 1;
+local v190 = box(Frame10, -3, 4, 168, 56, u1, 20, 11);
+v190.BackgroundTransparency = 0.74;
+local UIGradient = Instance.new("UIGradient");
+
+for i, v in {
+    Rotation = 12,
+    Color = ColorSequence_new_ret
+} do
+    UIGradient[i] = v;
+end;
+
+UIGradient.Parent = v190;
+local v191 = box(Frame10, 0, 4, 162, 50, Color3_fromRGB(153, 144, 177), 17, 12);
+local UIGradient2 = Instance.new("UIGradient");
+
+for i, v in {
+    Rotation = 12,
+    Color = ColorSequence_new_ret
+} do
+    UIGradient2[i] = v;
+end;
+
+UIGradient2.Parent = v191;
+local u192 = box(Frame10, 0, 0, 162, 50, u1, 17, 13, true);
+u192.Name = "Hint";
+u192.AutoButtonColor = false;
+local UIGradient3 = Instance.new("UIGradient");
+
+for i, v in {
+    Rotation = 12,
+    Color = ColorSequence_new_ret
+} do
+    UIGradient3[i] = v;
+end;
+
+UIGradient3.Parent = u192;
+local v193 = box(u192, 4, 3, 154, 21, u1, 13, 14);
+local v194 = {
+    Rotation = 90,
+    Transparency = NumberSequence.new(0.59, 1)
+};
+local UIGradient4 = Instance.new("UIGradient");
+
+for i, v in v194 do
+    UIGradient4[i] = v;
+end;
+
+UIGradient4.Parent = v193;
+local v195 = Color3_fromRGB(33, 21, 61);
+local v196 = label(u192, "HINT", 47, 0, 83, 50, 23, v195, true);
+v196.Font = Enum.Font.GothamBlack;
+v196.ZIndex = 16;
+box(u192, 25, 11, 22, 22, v195, 12, 16);
+box(u192, 28, 14, 16, 16, Color3_fromRGB(255, 251, 216), 9, 17);
+box(u192, 30, 28, 12, 7, v195, 3, 16);
+box(u192, 32, 36, 8, 3, v195, 2, 16);
+
+local function sparkle(p197, p198, p199) -- Line: 264
+    -- upvalues: u192 (copy), u1 (copy), UDim2_fromOffset (copy), Vector2_new (copy), box (copy), TweenService (copy)
+    local v200 = {
+        BorderSizePixel = 0,
+        ZIndex = 16,
+        Position = UDim2_fromOffset(p197, p198),
+        Size = UDim2_fromOffset(p199, p199),
+        BackgroundColor3 = u1
+    };
+    local Frame11 = Instance.new("Frame");
+
+    for i, v in v200 do
+        Frame11[i] = v;
+    end;
+
+    Frame11.Parent = u192;
+    Frame11.BackgroundTransparency = 1;
+    Frame11.AnchorPoint = Vector2_new(0.5, 0.5);
+
+    for _, v in { 0, 90 } do
+        local v201 = box(Frame11, 0, 0, math.max(2, p199 * 0.155), p199, u1, 3, 17);
+        v201.AnchorPoint = Vector2_new(0.5, 0.5);
+        v201.Position = UDim2.fromScale(0.5, 0.5);
+        v201.Rotation = v;
+    end;
+
+    local v202 = box(Frame11, 0, 0, p199 * 0.39, p199 * 0.39, u1, 1, 18);
+    v202.Rotation = 45;
+    v202.AnchorPoint = Vector2_new(0.5, 0.5);
+    v202.Position = UDim2.fromScale(0.5, 0.5);
+    local UIScale3 = Instance.new("UIScale");
+
+    for i, v in {} do
+        UIScale3[i] = v;
+    end;
+
+    UIScale3.Parent = Frame11;
+    TweenService:Create(UIScale3, TweenInfo.new(0.87, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), {
+        Scale = 0.62
+    }):Play();
+end;
+
+sparkle(139, 18, 19);
+sparkle(127, 32, 10);
+local u203 = Color3_fromRGB(61, 63, 67);
+local v204 = {
+    BorderSizePixel = 0,
+    ZIndex = 40,
+    Position = UDim2_fromOffset(0, 0),
+    Size = UDim2_fromOffset(720, 780),
+    BackgroundColor3 = u1
+};
+local Frame11 = Instance.new("Frame");
+local u205 = {};
+
+for i, v in v204 do
+    Frame11[i] = v;
+end;
+
+Frame11.Parent = Frame4;
+Frame11.Name = "HintGuide";
+Frame11.BackgroundTransparency = 1;
+Frame11.Visible = false;
+local u206 = {};
+
+for i = 1, 4 do
+    local v207 = Color3_fromRGB(29, 30, 32);
+    local v208 = {
+        BorderSizePixel = 0,
+        ZIndex = 41,
+        Position = UDim2_fromOffset(0, 0),
+        Size = UDim2_fromOffset(0, 0),
+        BackgroundColor3 = v207
+    };
+    local TextButton = Instance.new("TextButton");
+
+    for i2, v in v208 do
+        TextButton[i2] = v;
+    end;
+
+    TextButton.Parent = Frame11;
+    TextButton.Text = "";
+    TextButton.AutoButtonColor = false;
+    TextButton.BackgroundTransparency = 0.56;
+    u206[i] = TextButton;
+end;
+
+local v209, u210 = image(Frame11, 0, 0, 52, 52, 104, 104, 42);
+u210.Name = "CircularSpotlight";
+u210.Visible = false;
+u210.Active = false;
+raster(v209, function(p211, p212) -- Line: 290
+    -- upvalues: math_clamp (copy)
+    return 29, 30, 32, math_clamp(math.sqrt((p211 - 51.5) ^ 2 + (p212 - 51.5) ^ 2) - 50, 0, 1) * 112;
+end);
+local u213 = box(Frame11, 0, 41, 720, 74, u1, 15, 44);
+local u214 = label(u213, "", 13, 9, 147, 29, 18, u203, true);
+local u215 = {};
+
+local function focus(p216, p217, p218, p219) -- Line: 294
+    -- upvalues: u210 (copy), UDim2_fromOffset (copy), u206 (copy)
+    u210.Visible = p218 == 52;
+    u210.Position = UDim2_fromOffset(p216, p217);
+
+    local function rect(p220, p221, p222, p223, p224) -- Line: 298
+        -- upvalues: u206 (ref), UDim2_fromOffset (ref)
+        u206[p220].Position = UDim2_fromOffset(p221, p222);
+        u206[p220].Size = UDim2_fromOffset(p223, p224);
+    end;
+
+    u206[1].Position = UDim2_fromOffset(0, 0);
+    u206[1].Size = UDim2_fromOffset(720, p217);
+    u206[2].Position = UDim2_fromOffset(0, p217);
+    u206[2].Size = UDim2_fromOffset(p216, p219);
+    u206[3].Position = UDim2_fromOffset(p216 + p218, p217);
+    u206[3].Size = UDim2_fromOffset(720 - p216 - p218, p219);
+    u206[4].Position = UDim2_fromOffset(0, p217 + p219);
+    u206[4].Size = UDim2_fromOffset(720, 780 - p217 - p219);
+end;
+
+for i = 1, 4 do
+    u215[i] = box(u213, 0, 46, 26, 6, u203, 4, 46);
+    local _ = i;
+end;
+
+local function chipAt(p225, p226) -- Line: 310
+    -- upvalues: box (copy), u213 (copy), u1 (copy), u2 (copy), label (copy), u3 (copy)
+    local v227 = box(u213, p225, 10, 121, 32, u1, 9, 46);
+    v227:SetAttribute("Paint", true);
+    local v228 = {
+        Thickness = 1,
+        Transparency = 0.84,
+        Color = u2
+    };
+    local UIStroke = Instance.new("UIStroke");
+
+    for i, v in v228 do
+        UIStroke[i] = v;
+    end;
+
+    UIStroke.Parent = v227;
+    label(u213, p226, p225, 43, 121, 24, 14, u3, true);
+
+    return v227;
+end;
+
+local u229 = chipAt(173, "Your mix");
+label(u213, "→", 296, 8, 36, 36, 23, u203, true);
+local u230 = chipAt(335, "After hint");
+local u231 = chipAt(494, "Target");
+local v232 = box(u213, 652, 13, 48, 48, Color3_fromRGB(240, 241, 242), 24, 47, true);
+label(v232, "×", 0, -2, 48, 48, 31, u2, true);
+local u233 = box(Frame11, 0, 0, 52, 52, u1, 26, 45);
+u233.BackgroundTransparency = 1;
+local u234 = box(u233, -2, -2, 56, 56, u1, 28, 45);
+u234.BackgroundTransparency = 1;
+local UIStroke = Instance.new("UIStroke");
+
+for i, v in {
+    Thickness = 2,
+    Transparency = 0.08,
+    Color = u1
+} do
+    UIStroke[i] = v;
+end;
+
+UIStroke.Parent = u234;
+local UIStroke2 = Instance.new("UIStroke");
+
+for i, v in {
+    Thickness = 2.5,
+    Color = u203
+} do
+    UIStroke2[i] = v;
+end;
+
+UIStroke2.Parent = u233;
+local u235 = box(Frame11, 0, 0, 170, 56, u1, 20, 49);
+local v236 = Color3_fromRGB(82, 84, 89);
+local v237 = Color3_fromRGB(48, 50, 54);
+local v238 = {
+    Rotation = 90,
+    Color = ColorSequence.new(v236, v237)
+};
+local UIGradient5 = Instance.new("UIGradient");
+
+for i, v in v238 do
+    UIGradient5[i] = v;
+end;
+
+UIGradient5.Parent = u235;
+local UIStroke3 = Instance.new("UIStroke");
+
+for i, v in {
+    Transparency = 0.67,
+    Thickness = 1,
+    Color = u1
+} do
+    UIStroke3[i] = v;
+end;
+
+UIStroke3.Parent = u235;
+u235.AnchorPoint = Vector2_new(0.5, 1);
+local u239 = box(u235, 76, 45, 18, 18, Color3_fromRGB(48, 50, 54), 3, 49);
+u239.Rotation = 45;
+local u240 = label(u235, "", 0, 0, 170, 56, 22, u1, true);
+local v241 = {
+    BackgroundTransparency = 1,
+    ZIndex = 51,
+    Position = UDim2_fromOffset(10, 4),
+    Size = UDim2_fromOffset(48, 48)
+};
+local ImageLabel = Instance.new("ImageLabel");
+
+for i, v in v241 do
+    ImageLabel[i] = v;
+end;
+
+ImageLabel.Parent = u235;
+local UIScale3 = Instance.new("UIScale");
+
+for i, v in {} do
+    UIScale3[i] = v;
+end;
+
+UIScale3.Parent = u235;
+local u242 = label(Frame11, "👆", 0, 0, 64, 64, 40, u1, true);
+u242.Rotation = -16;
+local u243 = {};
+
+for i = 1, 9 do
+    local v244 = box(Frame11, 0, 0, 12 - i, 12 - i, u1, 8, 46);
+    v244.AnchorPoint = Vector2_new(0.5, 0.5);
+    v244.BackgroundTransparency = i * 0.075;
+    local v245 = {
+        Thickness = 1.5,
+        Color = u203,
+        Transparency = i * 0.08
+    };
+    local UIStroke4 = Instance.new("UIStroke");
+
+    for i2, v in v245 do
+        UIStroke4[i2] = v;
+    end;
+
+    UIStroke4.Parent = v244;
+    u243[i] = v244;
+end;
+
+local u246 = 0;
+local u247 = 0;
+local u248 = 0;
+local u249 = 0;
+local u250 = Vector2_new(285, 342);
+local u251 = nil;
+v232.Activated:Connect(function() -- Line: 351, Name: closeGuide
+    -- upvalues: Frame11 (copy), u205 (copy), u251 (ref), u181 (copy), u129 (ref), u130 (ref), u131 (ref)
+    Frame11.Visible = false;
+    table.clear(u205);
+
+    if u251 then
+        u251:Disconnect();
+        u251 = nil;
+    end;
+
+    local v252;
+
+    if u129 > 0 then
+        v252 = u130 < u131;
+    else
+        v252 = false;
+    end;
+
+    u181.Text = v252 and "Drag through the paint" or "";
+end);
+
+function u61.hintPosition(p253, p254) -- Line: 358
+    -- upvalues: u250 (ref), Vector2_new (copy)
+    u250 = Vector2_new(p253 * 720 / 540, 124 + p254 * 464 / 348);
+end;
+
+local function animate(p255) -- Line: 361
+    -- upvalues: u135 (ref), u61 (copy), u133 (ref), Frame11 (copy), u205 (copy), u251 (ref), u181 (copy), u129 (ref), u130 (ref), u131 (ref), u247 (ref), u235 (copy), UDim2_fromOffset (copy), u248 (ref), u249 (ref), UIStroke2 (copy), u138 (ref), u242 (copy), u250 (ref), Vector2_new (copy), u243 (copy)
+    if u135 or (u61.token or u133) then
+        Frame11.Visible = false;
+        table.clear(u205);
+
+        if u251 then
+            u251:Disconnect();
+            u251 = nil;
+        end;
+
+        local v256;
+
+        if u129 > 0 then
+            v256 = u130 < u131;
+        else
+            v256 = false;
+        end;
+
+        u181.Text = v256 and "Drag through the paint" or "";
+
+        return;
+    end;
+
+    u247 = u247 + p255;
+    local v257 = #u205 == 0;
+    u235.Position = UDim2_fromOffset(u248, u249 + (v257 and 0 or math.sin(u247 * 5) * 3));
+    UIStroke2.Transparency = math.sin(u247 * 5) * 0.12 + 0.13;
+
+    if not v257 then
+        return;
+    end;
+
+    local v258 = not u138 and u247 > 0.4;
+    u242.Visible = v258;
+
+    local function point(p259) -- Line: 370
+        -- upvalues: u250 (ref), Vector2_new (ref)
+        return u250 + Vector2_new(math.sin(p259) * 56, math.sin(2 * p259) * 31);
+    end;
+
+    local v260 = u247 * 3.6;
+    local v261 = u250 + Vector2_new(math.sin(v260) * 56, math.sin(2 * v260) * 31);
+    u242.Position = UDim2_fromOffset(v261.X - 24, v261.Y - 9);
+
+    for i, v in u243 do
+        v.Visible = v258;
+        local v262 = u247 * 3.6 - i * 0.096;
+        local v263 = u250 + Vector2_new(math.sin(v262) * 56, math.sin(2 * v262) * 31);
+        v.Position = UDim2_fromOffset(v263.X, v263.Y);
+    end;
+end;
+
+local function advance() -- Line: 381
+    -- upvalues: u205 (copy), u246 (ref), u214 (copy), u215 (copy), UDim2_fromOffset (copy), u203 (copy), Color3_fromRGB (copy), u187 (copy), focus (copy), u233 (copy), u234 (copy), u248 (ref), u249 (ref), ImageLabel (copy), u239 (copy), u240 (copy), u181 (copy), u247 (ref), UIScale3 (copy), TweenService (copy), u242 (copy), u243 (copy), animate (copy)
+    local v264 = u205[1];
+    local v265 = u246 - #u205;
+    u214.Text = "Step " .. v265 .. " of " .. u246;
+
+    for i, v in u215 do
+        v.Visible = i <= u246;
+        v.Position = UDim2_fromOffset(86 - (u246 * 32 - 6) / 2 + (i - 1) * 32, 46);
+        v.BackgroundColor3 = i <= v265 and u203 or Color3_fromRGB(223, 225, 228);
+    end;
+
+    local v266 = 0;
+    local v267 = 124;
+    local v268 = 720;
+    local v269 = 464;
+
+    if v264 == 0 then
+        v266 = 179;
+        v267 = 714;
+        v268 = 211;
+        v269 = 46;
+    elseif v264 then
+        local Position = u187[v264][1].Position;
+        v266 = Position.X.Offset;
+        v267 = Position.Y.Offset;
+        v268 = 52;
+        v269 = 52;
+    end;
+
+    focus(v266, v267, v268, v269);
+    u233.Position = UDim2_fromOffset(v266, v267);
+    u233.Size = UDim2_fromOffset(v268, v269);
+    u234.Visible = v264 ~= 0;
+    u233:FindFirstChildOfClass("UICorner").CornerRadius = UDim.new(0, v264 == 0 and 11 or 26);
+    u233.Visible = v264 ~= nil;
+    u248 = v266 + v268 / 2;
+    u249 = v267 - 17;
+    local v270;
+
+    if v264 == nil then
+        v270 = false;
+    else
+        v270 = v264 > 0;
+    end;
+
+    ImageLabel.Visible = v270;
+    u239.Visible = v264 ~= nil;
+    u240.Position = UDim2_fromOffset(0, 0);
+    u240.Size = UDim2_fromOffset(170, 56);
+
+    if v264 then
+        if v264 == 0 then
+            u240.Text = "½  Toss half";
+        else
+            ImageLabel.ImageContent = u187[v264][2].ImageContent;
+            u240.Position = UDim2_fromOffset(51, 0);
+            u240.Size = UDim2_fromOffset(111, 56);
+            u240.Text = u205[2] == v264 and "Tap ×2" or "Tap ×1";
+        end;
+    else
+        u248 = 360;
+        u249 = 666;
+        u240.Text = "Drag to stir";
+    end;
+
+    u181.Text = "";
+    u247 = 0;
+    UIScale3.Scale = 0.82;
+    TweenService:Create(UIScale3, TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Scale = 1
+    }):Play();
+    u242.Visible = false;
+
+    for _, v in u243 do
+        v.Visible = false;
+    end;
+
+    animate(0);
+end;
+
+function u61.hintStep(p271) -- Line: 421
+    -- upvalues: Frame11 (copy), u205 (copy), u251 (ref), u181 (copy), u129 (ref), u130 (ref), u131 (ref), advance (copy)
+    if not Frame11.Visible then
+        return;
+    end;
+
+    if p271 == nil then
+        if #u205 == 0 then
+            local v272;
+
+            if u129 > 0 then
+                v272 = u130 < u131;
+            else
+                v272 = false;
+            end;
+
+            if not v272 then
+                Frame11.Visible = false;
+                table.clear(u205);
+
+                if u251 then
+                    u251:Disconnect();
+                    u251 = nil;
+                end;
+
+                local v273;
+
+                if u129 > 0 then
+                    v273 = u130 < u131;
+                else
+                    v273 = false;
+                end;
+
+                u181.Text = v273 and "Drag through the paint" or "";
+
+                return;
+            end;
+        end;
+
+        u181.Text = "";
+
+        return;
+    end;
+
+    if p271 == u205[1] then
+        table.remove(u205, 1);
+        advance();
+
+        return;
+    end;
+
+    Frame11.Visible = false;
+    table.clear(u205);
+
+    if u251 then
+        u251:Disconnect();
+        u251 = nil;
+    end;
+
+    local v274;
+
+    if u129 > 0 then
+        v274 = u130 < u131;
+    else
+        v274 = false;
+    end;
+
+    u181.Text = v274 and "Drag through the paint" or "";
+end;
+
+local MarketplaceService = game:GetService("MarketplaceService");
+local PaintHints = ReplicatedStorage:WaitForChild("PaintHints");
+local u275 = false;
+
+local function request() -- Line: 436
+    -- upvalues: u61 (copy), u133 (ref), u135 (ref), Frame11 (copy), u275 (ref), u137 (ref), PaintHints (copy), table_clone_ret (copy), u132 (ref), u136 (ref)
+    if u61.token or (u133 or (u135 or (Frame11.Visible or u275))) then
+        return;
+    end;
+
+    u275 = true;
+    local table_create_ret = table.create(9, 0);
+    table_create_ret[1] = u137[1] or 0;
+    table_create_ret[2] = u137[2] or 0;
+    table_create_ret[3] = u137[3] or 0;
+    table_create_ret[4] = u137[4] or 0;
+    table_create_ret[5] = u137[5] or 0;
+    table_create_ret[6] = u137[6] or 0;
+    table_create_ret[7] = u137[7] or 0;
+    table_create_ret[8] = u137[8] or 0;
+    table_create_ret[9] = u137[9] or 0;
+    PaintHints:FireServer("request", table_clone_ret[u132][2], table_create_ret, u136);
+    task.delay(12, function() -- Line: 442
+        -- upvalues: u275 (ref)
+        u275 = false;
+    end);
+end;
+
+u192.Activated:Connect(function() -- Line: 445
+    -- upvalues: u133 (ref), u135 (ref), u275 (ref), u192 (copy), UDim2_fromOffset (copy), TweenService (copy), u78 (ref), u76 (copy), request (copy)
+    if u133 or (u135 or u275) then
+        return;
+    end;
+
+    u192.Position = UDim2_fromOffset(0, 4);
+    local v276 = {
+        Position = UDim2_fromOffset(0, 0)
+    };
+    TweenService:Create(u192, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v276):Play();
+    u78 = u78 % 4 + 1;
+    local v277 = u76[u78 + 4];
+    v277:Stop();
+    v277.TimePosition = 0;
+    v277.PlaybackSpeed = 1.52;
+    v277.Volume = 0.23;
+    v277:Play();
+    request();
+end);
+MarketplaceService.PromptProductPurchaseFinished:Connect(function(p278, p279) -- Line: 450
+    -- upvalues: LocalPlayer (copy), u275 (ref)
+    if p278 == LocalPlayer.UserId and p279 == 3747830290 then
+        u275 = false;
+    end;
+end);
+
+local function retryHint() -- Line: 453
+    -- upvalues: u134 (ref), u275 (ref), u61 (copy), u133 (ref), u135 (ref), Frame11 (copy), request (copy)
+    local u280 = u134;
+    u275 = true;
+    task.delay(1.05, function() -- Line: 456
+        -- upvalues: u275 (ref), u280 (copy), u134 (ref), u61 (ref), u133 (ref), u135 (ref), Frame11 (ref), request (ref)
+        u275 = false;
+
+        if u280 == u134 and not (u61.token or (u133 or (u135 or Frame11.Visible))) then
+            request();
+        end;
+    end);
+end;
+
+PaintHints.OnClientEvent:Connect(function(p281, p282, p283) -- Line: 461
+    -- upvalues: u275 (ref), u134 (ref), u61 (copy), u133 (ref), u135 (ref), Frame11 (copy), request (copy), LocalPlayer (copy), u181 (copy), MarketplaceService (copy), u136 (ref), table_clone_ret (copy), u132 (ref), u137 (ref), u138 (ref), u205 (copy), u229 (copy), u1 (copy), u230 (copy), u231 (copy), u246 (ref), advance (copy), u251 (ref), RunService (copy), animate (copy), u78 (ref), u76 (copy), PaintHints (copy)
+    u275 = false;
+
+    if p281 == "retry" then
+        local u284 = u134;
+        u275 = true;
+        task.delay(1.05, function() -- Line: 456
+            -- upvalues: u275 (ref), u284 (copy), u134 (ref), u61 (ref), u133 (ref), u135 (ref), Frame11 (ref), request (ref)
+            u275 = false;
+
+            if u284 == u134 and not (u61.token or (u133 or (u135 or Frame11.Visible))) then
+                request();
+            end;
+        end);
+
+        return;
+    end;
+
+    if p281 ~= "credit" then
+        if p281 == "buy" and (p282 == 3747830290 and not (u61.token or (u135 or u133))) then
+            u275 = true;
+
+            if not pcall(function() -- Line: 470
+                -- upvalues: MarketplaceService (ref), LocalPlayer (ref)
+                MarketplaceService:PromptProductPurchase(LocalPlayer, 3747830290);
+            end) then
+                u275 = false;
+                u181.Text = "Purchase unavailable";
+
+                return;
+            end;
+        else
+            if p281 == "skip" then
+                u181.Text = p282;
+
+                return;
+            end;
+
+            if p281 == "error" then
+                u181.Text = "Hint unavailable. Try again.";
+
+                return;
+            end;
+
+            if p281 == "show" then
+                if u61.token or (u135 or (u133 or (Frame11.Visible or (p283.id ~= u136 or p283.hex ~= table_clone_ret[u132][2])))) then
+                    u181.Text = "Hint saved";
+
+                    return;
+                end;
+
+                for i = 1, 9 do
+                    if (u137[i] or 0) ~= p283.snapshot[i] then
+                        u181.Text = "Updating your hint…";
+                        local u285 = u134;
+                        u275 = true;
+                        task.delay(1.05, function() -- Line: 456
+                            -- upvalues: u275 (ref), u285 (copy), u134 (ref), u61 (ref), u133 (ref), u135 (ref), Frame11 (ref), request (ref)
+                            u275 = false;
+
+                            if u285 == u134 and not (u61.token or (u133 or (u135 or Frame11.Visible))) then
+                                request();
+                            end;
+                        end);
+
+                        return;
+                    end;
+
+                    local _ = i;
+                end;
+
+                u138 = nil;
+                table.clear(u205);
+
+                if p283.half then
+                    table.insert(u205, 0);
+                end;
+
+                table.insert(u205, p283.pick);
+
+                if p283.second then
+                    table.insert(u205, p283.second);
+                end;
+
+                u229.BackgroundColor3 = p283.first and u1 or Color3.fromHex(p283.before);
+                u230.BackgroundColor3 = Color3.fromHex(p283.after);
+                u231.BackgroundColor3 = Color3.fromHex(p283.hex);
+                u246 = #u205 + 1;
+                Frame11.Visible = true;
+                advance();
+                u251 = RunService.RenderStepped:Connect(animate);
+                u78 = u78 % 4 + 1;
+                local v286 = u76[u78 + 4];
+                v286:Stop();
+                v286.TimePosition = 0;
+                v286.PlaybackSpeed = 1.8;
+                v286.Volume = 0.26;
+                v286:Play();
+                PaintHints:FireServer("ack", p282);
+            end;
+        end;
+
+        return;
+    end;
+
+    if LocalPlayer:GetAttribute("ShopSave" .. 3747830290) then
+        LocalPlayer:SetAttribute("ShopSave" .. 3747830290, nil);
+
+        return;
+    end;
+
+    if u61.token or (u133 or (u135 or Frame11.Visible)) then
+        u181.Text = "Hint saved";
+
+        return;
+    end;
+
+    task.delay(0.15, request);
+end);
+
+local function celebrate(p287) -- Line: 506
+    -- upvalues: u134 (ref), box (copy), Frame4 (copy), LocalPlayer (copy), Color3_fromRGB (copy), paints (ref), Vector2_new (copy), RunService (copy), UDim2_fromOffset (copy)
+    local u288 = u134;
+    local Random_new_ret = Random.new();
+    local u289 = {};
+
+    for i = 1, p287 do
+        local v290 = i % 2 == 0 and 1 or -1;
+        local v291 = 360 + v290 * 244;
+        local v292 = box(Frame4, v291, 176, Random_new_ret:NextInteger(5, 9), Random_new_ret:NextInteger(8, 15), LocalPlayer:GetAttribute("Pass2132310081") and p287 >= 38 and Color3_fromRGB(255, Random_new_ret:NextInteger(171, 235), 50) or Color3.fromHex(paints[Random_new_ret:NextInteger(1, 7)]), 3, 32);
+        v292:SetAttribute("Paint", true);
+        v292.AnchorPoint = Vector2_new(0.5, 0.5);
+        u289[i] = {
+            v292,
+            v291,
+            v290 * Random_new_ret:NextNumber(-112, 117),
+            Random_new_ret:NextNumber(210, 530),
+            Random_new_ret:NextNumber(-580, 580)
+        };
+        local _ = i;
+    end;
+
+    task.spawn(function() -- Line: 517
+        -- upvalues: u288 (copy), u134 (ref), RunService (ref), u289 (copy), UDim2_fromOffset (ref)
+        local v293 = 0;
+
+        while v293 < 1.12 and u288 == u134 do
+            v293 = v293 + RunService.RenderStepped:Wait();
+
+            for _, v in u289 do
+                local v294 = v[1];
+                v294.Position = UDim2_fromOffset(v[2] + v[3] * v293 + math.sin(v293 * 9 + v[4]) * 10, 176 - v[4] * v293 + v293 * 570 * v293);
+                v294.Rotation = v[5] * v293;
+                v294.BackgroundTransparency = math.clamp((v293 - 0.52) / 0.59, 0, 1);
+            end;
+        end;
+
+        for _, v in u289 do
+            v[1]:Destroy();
+        end;
+    end);
+end;
+
+local u295 = nil;
+
+local function renderPigment(p296, p297) -- Line: 541
+    -- upvalues: u295 (ref), math_clamp (copy), Vector2_new (copy)
+    local X = p296.Size.X;
+    local Y = p296.Size.Y;
+
+    if not (u295 and (u295.w == X and u295.h == Y)) then
+        u295 = {
+            w = X,
+            h = Y,
+            f = table.create(X * Y, 0),
+            s = table.create(X * Y, 0),
+            a = table.create(X * Y, 0),
+            buf = buffer.create(X * Y * 4)
+        };
+
+        for i = 0, Y - 1 do
+            local v298 = i;
+
+            for i2 = 0, X - 1 do
+                local v299 = v298 * X + i2 + 1;
+                local v300 = (i2 - 40) / 34;
+                local v301 = (v298 - 38) / 34;
+                local math_sqrt_ret = math.sqrt(v300 * v300 + v301 * v301);
+                local v302;
+
+                if math_sqrt_ret > 1 then
+                    u295.f[v299] = false;
+                    local buf = u295.buf;
+                    local v303 = math_clamp(math_clamp((1.18 - math.sqrt((v300 - 0.05) ^ 2 + (v301 - 0.11) ^ 2)) * 340, 0, 64), 0, 255);
+                    local v304 = math.floor(v303) * 16777216 + 1120294;
+                    buffer.writeu32(buf, (v299 - 1) * 4, v304);
+                    v302 = i2;
+                else
+                    local math_atan2_ret = math.atan2(v301, v300);
+                    u295.f[v299] = 1 - v301 * 0.39 - math_sqrt_ret ^ 5 * 0.36 + math.sin(math_atan2_ret + math_sqrt_ret * 12) * 0.12;
+                    u295.s[v299] = math.exp(-((v300 + 0.39) ^ 2 * 49 + (v301 + 0.45) ^ 2 * 86)) * 207 + math.exp(-((math_sqrt_ret - 0.61) * 15) ^ 2) * 80 * math.max(0, -v301) + math.exp(-((v300 - 0.24) ^ 2 + (v301 + 0.17) ^ 2) * 65) * 109;
+                    u295.a[v299] = math_clamp((1 - math_sqrt_ret) * 7800, 0, 255);
+                    v302 = i2;
+                end;
+            end;
+        end;
+    end;
+
+    local buf = u295.buf;
+
+    for i = 1, X * Y do
+        local v305 = u295.f[i];
+        local v306;
+
+        if v305 then
+            local v307 = u295.s[i];
+            local v308 = p297.G * 235 * v305 + v307;
+            local v309 = p297.B * 235 * v305 + v307;
+            local v310 = u295.a[i];
+            local v311 = math_clamp(p297.R * 235 * v305 + v307, 0, 255);
+            local math_floor_ret = math.floor(v311);
+            local v312 = math_clamp(v308, 0, 255);
+            local v313 = math_floor_ret + math.floor(v312) * 256;
+            local v314 = math_clamp(v309, 0, 255);
+            local v315 = v313 + math.floor(v314) * 65536;
+            local v316 = math_clamp(v310, 0, 255);
+            local v317 = v315 + math.floor(v316) * 16777216;
+            buffer.writeu32(buf, (i - 1) * 4, v317);
+            v306 = i;
+        else
+            v306 = i;
+        end;
+    end;
+
+    p296:WritePixelsBuffer(Vector2_new(0, 0), p296.Size, buf);
+end;
+
+for i, v in paints do
+    local Color3_fromHex_ret = Color3.fromHex(v);
+    local v318 = {
+        BorderSizePixel = 0,
+        ZIndex = 9,
+        Position = UDim2_fromOffset(360 + (i <= 5 and i - 3 or i - 7.5) * 58 - 26, i <= 5 and 594 or 647),
+        Size = UDim2_fromOffset(52, 52),
+        BackgroundColor3 = u1
+    };
+    local TextButton = Instance.new("TextButton");
+    local v319 = i;
+
+    for i2, v2 in v318 do
+        TextButton[i2] = v2;
+    end;
+
+    TextButton.Parent = Frame4;
+    TextButton.Text = "";
+    TextButton.BackgroundTransparency = 1;
+    TextButton.Name = "Pigment" .. v319;
+    local u320, v321 = image(TextButton, 0, 0, 52, 52, 84, 84, 10);
+    renderPigment(u320, Color3_fromHex_ret);
+    local v322 = box(TextButton, 29, 0, 39, 19, u2, 10, 12);
+    u187[v319] = {
+        TextButton,
+        v321,
+        v322,
+        label(v322, "", 0, 0, 39, 19, 10, u1, true),
+        Vector3.new(Color3_fromHex_ret.R, Color3_fromHex_ret.G, Color3_fromHex_ret.B) * 255,
+
+        function(p323) -- Line: 569, Name: repaint
+            -- upvalues: renderPigment (copy), u320 (copy)
+            renderPigment(u320, p323);
+        end
+    };
+end;
+
+local u324 = 0;
+local u325 = 0;
+local u326 = 0;
+local u327 = box(u158, 17, 14, 13, 43, u1, 8, 26);
+u327:SetAttribute("Paint", true);
+u327.Visible = false;
+u327.Rotation = -14;
+local u328 = box(u158, 24, 31, 9, 38, u1, 6, 26);
+u328:SetAttribute("Paint", true);
+u328.Visible = false;
+u328.Rotation = -11;
+
+local function coat(p329) -- Line: 581
+    -- upvalues: u327 (copy), u328 (copy), Color3_fromRGB (copy), u1 (copy)
+    u327.Visible = p329 ~= nil;
+    u328.Visible = p329 ~= nil;
+
+    if p329 then
+        u327.BackgroundColor3 = Color3_fromRGB(p329.X, p329.Y, p329.Z);
+        u328.BackgroundColor3 = u327.BackgroundColor3:Lerp(u1, 0.18);
+    end;
+end;
+
+local function surface(u330, u331, u332) -- Line: 585
+    -- upvalues: u187 (copy), Vector2_new (copy), UDim2_fromOffset (copy), Frame4 (copy), RunService (copy), u61 (copy), u137 (ref), u130 (ref), u131 (ref), u327 (copy), u139 (ref), u328 (copy), Color3_fromRGB (copy), u1 (copy), math_clamp (copy), u140 (ref), u129 (ref), u182 (copy), u180 (copy), u175 (ref), u100 (copy), u181 (copy), u325 (ref), u326 (ref), u83 (copy), u324 (ref), play (copy), AssetService (copy), u157 (copy), u78 (ref), u76 (copy)
+    u332.ClipsDescendants = true;
+    local u333 = 0;
+    local table_create_ret = table.create(187920, 0);
+    local table_create_ret2 = table.create(187920, Vector3.new(0, 0, 0));
+    local table_create_ret3 = table.create(187920, 0);
+    local table_create_ret4 = table.create(187920, Vector3.new(0, 0, 0));
+    local buffer_create_ret = buffer.create(751680);
+    local u334 = {};
+
+    local function land(p335) -- Line: 595
+        -- upvalues: u334 (copy), u330 (copy)
+        while u334[1] and (p335 or u334[1].ready) do
+            local table_remove_ret = table.remove(u334, 1);
+            table_remove_ret.sprite:Destroy();
+            u330:WritePixelsBuffer(table_remove_ret.origin, table_remove_ret.size, table_remove_ret.patch);
+        end;
+    end;
+
+    local function launch(p336, p337, p338, u339) -- Line: 602
+        -- upvalues: u187 (ref), Vector2_new (ref), UDim2_fromOffset (ref), Frame4 (ref), buffer_create_ret (copy), u334 (copy), RunService (ref), land (copy)
+        local v340 = u187[p336][1];
+        local u341 = v340.Position.X.Offset + 26;
+        local u342 = v340.Position.Y.Offset + 26;
+        local u343 = p337 * 720 / 540;
+        local u344 = 124 + p338 * 464 / 348;
+        local u345 = u187[p336][2]:Clone();
+        u345.Name = "FlyingPaint";
+        u345.AnchorPoint = Vector2_new(0.5, 0.5);
+        u345.ZIndex = 23;
+        u345.Position = UDim2_fromOffset(u341, u342);
+        u345.Size = UDim2_fromOffset(17, 21);
+        u345.Parent = Frame4;
+        local math_max_ret = math.max(0, p337 - u339 - 11);
+        local math_max_ret2 = math.max(0, p338 - u339 - 11);
+        local v346 = math.min(540, p337 + u339 + 17) - math_max_ret;
+        local v347 = math.min(348, p338 + u339 + 17) - math_max_ret2;
+        local buffer_create_ret2 = buffer.create(v346 * v347 * 4);
+
+        for i = 0, v347 - 1 do
+            buffer.copy(buffer_create_ret2, i * v346 * 4, buffer_create_ret, ((math_max_ret2 + i) * 540 + math_max_ret) * 4, v346 * 4);
+            local _ = i;
+        end;
+
+        local u348 = {
+            sprite = u345,
+            origin = Vector2_new(math_max_ret, math_max_ret2),
+            size = Vector2_new(v346, v347),
+            patch = buffer_create_ret2
+        };
+        table.insert(u334, u348);
+        local u349 = (u342 - u344) * 0.56 + 77;
+        local os_clock_ret = os.clock();
+        task.spawn(function() -- Line: 622
+            -- upvalues: u345 (copy), RunService (ref), os_clock_ret (copy), u343 (copy), u341 (copy), u344 (copy), u342 (copy), u349 (copy), UDim2_fromOffset (ref), u339 (copy), u348 (copy), land (ref)
+            while u345.Parent do
+                RunService.RenderStepped:Wait();
+
+                if not u345.Parent then
+                    return;
+                end;
+
+                local v350 = os.clock() - os_clock_ret;
+                local math_min_ret = math.min(1, v350 / 0.31);
+                local v351 = u343 - u341;
+                local v352 = u344 - u342 - 4 * u349 * (1 - math_min_ret * 2);
+                local v353 = math_min_ret * 10 + 17;
+                local v354 = math.abs(v352) * 0.0004;
+                local math_min_ret2 = math.min(0.35, v354);
+                u345.Position = UDim2_fromOffset(u341 + v351 * math_min_ret, u342 + (u344 - u342) * math_min_ret - u349 * (math_min_ret * 4 * (1 - math_min_ret)));
+                local math_atan2_ret = math.atan2(v351, -v352);
+                u345.Rotation = math.deg(math_atan2_ret) % 180;
+                u345.Size = UDim2_fromOffset(v353, v353 * (math_min_ret2 + 1));
+
+                if math_min_ret == 1 then
+                    local math_min_ret3 = math.min(1, (v350 - 0.31) / 0.105);
+                    local v355 = 27 + (u339 * 3.23 - 27) * (1 - (1 - math_min_ret3) ^ 3);
+                    u345.Rotation = 0;
+                    u345.Size = UDim2_fromOffset(v355 * (math.sin(3.141592653589793 * math_min_ret3) * 0.11 + 1), v355 * (1 - math.sin(3.141592653589793 * math_min_ret3) * 0.18));
+                    u345.ImageTransparency = math_min_ret3 ^ 5;
+
+                    if math_min_ret3 >= 1 then
+                        u348.ready = true;
+                        land(false);
+
+                        return;
+                    end;
+                end;
+            end;
+        end);
+    end;
+
+    local u356 = {};
+    local u357 = 0;
+
+    local function upload(p358, p359, p360, p361) -- Line: 648
+        -- upvalues: u330 (copy), Vector2_new (ref), buffer_create_ret (copy), u356 (ref), u357 (ref)
+        local v362 = p358 // 16 * 16;
+        local v363 = p359 // 16 * 16;
+        local math_min_ret = math.min(539, p360 // 16 * 16 + 15);
+        local math_min_ret2 = math.min(347, p361 // 16 * 16 + 15);
+        local v364 = math_min_ret - v362 + 1;
+        local v365 = math_min_ret2 - v363 + 1;
+
+        if v364 <= 0 or v365 <= 0 then
+            return;
+        end;
+
+        if v364 == 540 and v365 == 348 then
+            u330:WritePixelsBuffer(Vector2_new(0, 0), Vector2_new(540, 348), buffer_create_ret);
+
+            return;
+        end;
+
+        local v366 = v364 * 1024 + v365;
+        local v367 = u356[v366];
+
+        if not v367 then
+            if u357 > 3000000 then
+                u356 = {};
+                u357 = 0;
+            end;
+
+            v367 = buffer.create(v364 * v365 * 4);
+            u356[v366] = v367;
+            u357 = u357 + v364 * v365 * 4;
+        end;
+
+        local buffer_copy = buffer.copy;
+        local v368 = v364 * 4;
+        local v369 = (v363 * 540 + v362) * 4;
+
+        for i = 0, v365 - 1 do
+            buffer_copy(v367, i * v368, buffer_create_ret, v369 + i * 540 * 4, v368);
+            local _ = i;
+        end;
+
+        u330:WritePixelsBuffer(Vector2_new(v362, v363), Vector2_new(v364, v365), v367);
+    end;
+
+    local function shadeRow(p370: number, p371: number, p372: number) -- Line: 665
+        -- upvalues: table_create_ret (ref), table_create_ret2 (ref), buffer_create_ret (copy)
+        local v373 = table_create_ret;
+        local v374 = table_create_ret2;
+        local v375 = buffer_create_ret;
+        local math_min = math.min;
+        local math_sqrt = math.sqrt;
+        local buffer_writeu32 = buffer.writeu32;
+        local v376 = p370 * 540 + 1;
+        local v377 = p370 > 9 and v376 + 8 or v376 + 540;
+
+        for i = v376 + p371, v376 + p372 do
+            local v378 = v373[i];
+            local v379 = (v378 - 0.022) * 85;
+            local v380;
+
+            if v379 <= 0 then
+                if v377 <= i then
+                    local v381 = v373[i - 4 - 3240] + v373[i - 7 - 3780] + v373[i - 3 - 4860] + v373[i - 6 - 2160];
+
+                    if v381 > 0 then
+                        local v382 = v381 * 0.58;
+                        buffer_writeu32(v375, (i - 1) * 4, (v382 > 1 and 1 or v382) * 67 // 1 * 16777216 + 2432032);
+                        v380 = i;
+                    else
+                        buffer_writeu32(v375, (i - 1) * 4, 2432032);
+                        v380 = i;
+                    end;
+                else
+                    buffer_writeu32(v375, (i - 1) * 4, 2432032);
+                    v380 = i;
+                end;
+            else
+                local v383 = 0;
+                local v384;
+
+                if v379 < 1 then
+                    v384 = v379 * v379 * (3 - v379 * 2);
+
+                    if v384 < 1 and v377 <= i then
+                        v383 = (v373[i - 4 - 3240] + v373[i - 7 - 3780] + v373[i - 3 - 4860] + v373[i - 6 - 2160]) * 0.58;
+
+                        if v383 > 1 then
+                            v383 = 1;
+                        end;
+                    end;
+                else
+                    v384 = 1;
+                end;
+
+                local v385 = v373[i - 2];
+                local v386 = v373[i + 2];
+                local v387 = v373[i - 1080];
+                local v388 = v373[i + 1080];
+                local v389 = (v386 - v385) * 1.65 + (v373[i + 5] - v373[i - 5]) * 0.78;
+                local v390 = (v388 - v387) * 1.65 + (v373[i + 2700] - v373[i - 2700]) * 0.78;
+                local v391 = 1 / math_sqrt(v389 * v389 + 1 + v390 * v390);
+                local v392 = 1 - v378 * 5;
+                local v393 = (v389 * 0.31 + v390 * 0.36) * v391 + 0.991 - (1 - v391) * 0.34 - (v392 > 0 and v392 * 0.12 or 0);
+                local v394 = (v389 * 0.32 + v390 * 0.43 + 0.844) * v391;
+                local v395 = (-v389 * 0.25 - v390 * 0.21 + 0.945) * v391;
+                local v396 = (1 - v391) * 12;
+
+                if v394 > 0 then
+                    local v397 = v394 * v394;
+                    local v398 = v397 * v397;
+                    local v399 = v398 * v398;
+                    local v400 = v399 * v399;
+                    v396 = v396 + v400 * v398 * v397 * 21;
+
+                    if v394 > 0.8 then
+                        local v401 = v400 * v400;
+                        v396 = v396 + v401 * v401 * v401 * v400 * v398 * 123;
+                    end;
+                end;
+
+                if v395 > 0.8 then
+                    local v402 = v395 * v395;
+                    local v403 = v402 * v402;
+                    local v404 = v403 * v403;
+                    local v405 = v404 * v404;
+                    local v406 = v405 * v405;
+                    local v407 = v406 * v406;
+                    v396 = v396 + v407 * v407 * v403 * v402 * v395 * 78;
+                end;
+
+                if v378 < 0.5 then
+                    v396 = v396 * (v378 * 2);
+                end;
+
+                local v408 = v374[i] * ((v393 < 0.51 and 0.51 or (v393 > 1.1 and 1.1 or v393)) / v378);
+                local X = v408.X;
+                local Y = v408.Y;
+                local Z = v408.Z;
+                local v409 = 255;
+                local v410 = 255;
+
+                if X > 150 and (Y > 150 and Z > 150) then
+                    local v411 = math_min(v385, v386, v387, v388);
+                    local v412 = (0.12 - v411) / 0.095;
+                    local v413 = (v378 - v411) * 28;
+
+                    if v412 > 0 and v413 > 0 then
+                        local v414 = (math_min(X, Y, Z) - 150) / 95;
+                        local v415 = (v414 > 1 and 1 or v414) * (v412 > 1 and 1 or v412) * (v413 > 1 and 1 or v413);
+                        v409 = 255 - v415 * 55;
+                        v410 = v409 + v415 * 4;
+                    end;
+                end;
+
+                local v416 = X + v396;
+                local v417 = Y + v396;
+                local v418 = Z + v396;
+
+                if v409 < v416 then
+                    v416 = v409;
+                end;
+
+                if v409 >= v417 then
+                    v409 = v417;
+                end;
+
+                if v410 >= v418 then
+                    v410 = v418;
+                end;
+
+                buffer_writeu32(v375, (i - 1) * 4, v416 // 1 + 256 * (v409 // 1) + 65536 * (v410 // 1) + (v384 * 255 + v383 * 61 * (1 - v384)) // 1 * 16777216);
+                v380 = i;
+            end;
+        end;
+    end;
+
+    local function render(p419, p420, p421, p422, p423) -- Line: 734
+        -- upvalues: shadeRow (copy), land (copy), upload (copy)
+        local math_max_ret = math.max(0, p419 - 7);
+        local math_min_ret = math.min(539, p421 + 12);
+        local math_max_ret2 = math.max(0, p420 - 7);
+        local math_min_ret2 = math.min(347, p422 + 12);
+
+        for i = math_max_ret2, math_min_ret2 do
+            shadeRow(i, math_max_ret, math_min_ret);
+            local _ = i;
+        end;
+
+        if not p423 then
+            land(true);
+            upload(math_max_ret, math_max_ret2, math_min_ret, math_min_ret2);
+        end;
+    end;
+
+    local table_create_ret5 = table.create(348, 540);
+    local table_create_ret6 = table.create(348, -1);
+    local u424 = 348;
+    local u425 = -1;
+
+    local function mark(p426, p427) -- Line: 743
+        -- upvalues: u424 (ref), u425 (ref), table_create_ret5 (copy), table_create_ret6 (copy)
+        local v428 = p426 + 2;
+        local v429 = p427 + 2;
+        local math_max_ret = math.max(0, v429 - 58);
+        local math_min_ret = math.min(347, v429 + 58);
+
+        if math_max_ret < u424 then
+            u424 = math_max_ret;
+        end;
+
+        if u425 < math_min_ret then
+            u425 = math_min_ret;
+        end;
+
+        for i = math_max_ret, math_min_ret do
+            local math_sqrt_ret = math.sqrt(3364 - (i - v429) * (i - v429));
+            local math_ceil_ret = math.ceil(math_sqrt_ret);
+
+            if v428 - math_ceil_ret < table_create_ret5[i + 1] then
+                table_create_ret5[i + 1] = v428 - math_ceil_ret;
+            end;
+
+            local v430;
+
+            if v428 + math_ceil_ret > table_create_ret6[i + 1] then
+                table_create_ret6[i + 1] = v428 + math_ceil_ret;
+                v430 = i;
+            else
+                v430 = i;
+            end;
+        end;
+    end;
+
+    local function draw() -- Line: 754
+        -- upvalues: u425 (ref), u424 (ref), table_create_ret5 (copy), table_create_ret6 (copy), shadeRow (copy), land (copy), upload (copy)
+        if u425 < 0 then
+            return false;
+        end;
+
+        local v431 = 540;
+        local v432 = 0;
+
+        for i = u424, u425 do
+            local v433 = table_create_ret5[i + 1];
+            local v434 = table_create_ret6[i + 1];
+            local v435;
+
+            if v434 >= 0 then
+                local v436 = v433 < 0 and 0 or v433;
+                local v437 = v434 > 539 and 539 or v434;
+
+                if v436 < v431 then
+                    v431 = v436;
+                end;
+
+                if v432 < v437 then
+                    v432 = v437;
+                end;
+
+                shadeRow(i, v436, v437);
+                table_create_ret5[i + 1] = 540;
+                table_create_ret6[i + 1] = -1;
+                v435 = i;
+            else
+                v435 = i;
+            end;
+        end;
+
+        land(true);
+        upload(v431, u424, v432, u425);
+        u424 = 348;
+        u425 = -1;
+
+        return true;
+    end;
+
+    local u438 = {};
+    local u439 = 0;
+    local u440 = nil;
+    local u441 = nil;
+    local u442 = nil;
+    local u443 = nil;
+
+    local function stopToss() -- Line: 775
+        -- upvalues: u442 (ref), u443 (ref), u441 (ref), u331 (copy), u61 (ref)
+        if u442 then
+            u442:Disconnect();
+            u442 = nil;
+        end;
+
+        if u443 then
+            u443.Visible = false;
+        end;
+
+        if u441 then
+            u441.Visible = false;
+        end;
+
+        if not u331 then
+            u61.tossing = false;
+        end;
+    end;
+
+    local function wipe() -- Line: 781
+        -- upvalues: land (copy), u442 (ref), u443 (ref), u441 (ref), u331 (copy), u61 (ref), table_create_ret (ref), table_create_ret2 (ref), u438 (ref), u439 (ref), buffer_create_ret (copy), u330 (copy), Vector2_new (ref)
+        land(true);
+
+        if u442 then
+            u442:Disconnect();
+            u442 = nil;
+        end;
+
+        if u443 then
+            u443.Visible = false;
+        end;
+
+        if u441 then
+            u441.Visible = false;
+        end;
+
+        if not u331 then
+            u61.tossing = false;
+        end;
+
+        if u441 then
+            u441.Visible = false;
+        end;
+
+        table_create_ret = table.create(187920, 0);
+        table_create_ret2 = table.create(187920, Vector3.new(0, 0, 0));
+        table.clear(u438);
+        u439 = 0;
+
+        for i = 0, 187919 do
+            buffer.writeu32(buffer_create_ret, i * 4, 2432032);
+            local _ = i;
+        end;
+
+        u330:WritePixelsBuffer(Vector2_new(0, 0), Vector2_new(540, 348), buffer_create_ret);
+    end;
+
+    local u444 = 210;
+    local u445 = 165;
+    local u446 = { { -5, -42 }, { 10, 42 }, { -75, 13 }, { 77, -9 }, { -63, -72 }, { 73, 71 }, { -60, 90 }, { 66, -86 }, { 0, 0 } };
+    local u447 = nil;
+    local u448 = nil;
+
+    local function remember() -- Line: 793
+        -- upvalues: u438 (ref), u447 (ref), u137 (ref), u439 (ref), u444 (ref), u445 (ref), u130 (ref), u131 (ref), u327 (ref), u139 (ref), u448 (ref)
+        local v449 = {};
+
+        for i, v in u438 do
+            v449[i] = table.clone(v);
+        end;
+
+        local v450 = {
+            cost = 0,
+            tiles = {},
+            amounts = table.clone(u137),
+            spots = v449,
+            drops = u439,
+            x = u444,
+            y = u445,
+            work = u130,
+            required = u131
+        };
+        v450.wet = u327.Visible and u327.BackgroundColor3;
+        u447 = v450;
+        table.insert(u139, u447);
+        u448 = false;
+    end;
+
+    local function capture(p451, p452, p453, p454) -- Line: 801
+        -- upvalues: u331 (copy), u447 (ref), table_create_ret (ref), table_create_ret2 (ref), u139 (ref)
+        if u331 or not u447 then
+            return;
+        end;
+
+        for i = math.floor(p452 / 32) * 32, p454, 32 do
+            local v455 = i;
+
+            for i2 = math.floor(p451 / 32) * 32, p453, 32 do
+                local v456 = v455 * 540 + i2 + 1;
+                local v457;
+
+                if u447.tiles[v456] then
+                    v457 = i2;
+                else
+                    local math_min_ret = math.min(32, 540 - i2);
+                    local math_min_ret2 = math.min(32, 348 - v455);
+                    v457 = i2;
+                    local v458 = false;
+
+                    for i3 = 0, math_min_ret2 - 1 do
+                        local v459 = v456 + i3 * 540;
+                        local _ = i3;
+
+                        for i4 = v459, v459 + math_min_ret - 1 do
+                            if table_create_ret[i4] ~= 0 then
+                                v458 = true;
+                                break;
+                            end;
+
+                            local _ = i4;
+                        end;
+
+                        if v458 then
+                            break;
+                        end;
+                    end;
+
+                    if v458 then
+                        local table_create_ret7 = table.create(math_min_ret * 2 * math_min_ret2);
+
+                        for i3 = 0, math_min_ret2 - 1 do
+                            local v460 = v456 + i3 * 540;
+                            table.move(table_create_ret, v460, v460 + math_min_ret - 1, i3 * math_min_ret + 1, table_create_ret7);
+                            table.move(table_create_ret2, v460, v460 + math_min_ret - 1, (math_min_ret2 + i3) * math_min_ret + 1, table_create_ret7);
+                            local _ = i3;
+                        end;
+
+                        u447.tiles[v456] = { math_min_ret, math_min_ret2, table_create_ret7 };
+                        local v461 = u447;
+                        v461.cost = v461.cost + math_min_ret * math_min_ret2;
+                    else
+                        u447.tiles[v456] = { math_min_ret, math_min_ret2 };
+                        local v462 = u447;
+                        v462.cost = v462.cost + 8;
+                    end;
+                end;
+            end;
+        end;
+
+        local v463 = 751680;
+
+        for i = #u139, 1, -1 do
+            v463 = v463 - u139[i].cost;
+
+            if v463 < 0 or #u139 - i >= 48 then
+                for i2 = 1, i do
+                    table.remove(u139, 1);
+                    local _ = i2;
+                end;
+
+                return;
+            end;
+
+            local _ = i;
+        end;
+    end;
+
+    local function journal(p464) -- Line: 835
+        -- upvalues: land (copy), u442 (ref), u443 (ref), u441 (ref), u331 (copy), u61 (ref), u447 (ref), u448 (ref), u139 (ref), remember (copy), capture (copy), table_create_ret (ref), table_create_ret2 (ref), u137 (ref), u438 (ref), u439 (ref), u444 (ref), u445 (ref), u130 (ref), u131 (ref), u327 (ref), u328 (ref), Color3_fromRGB (ref), u1 (ref), render (copy)
+        if p464 == "stroke" or (p464 == "all" or (p464 == "undo" or p464 == "reset")) then
+            land(true);
+        end;
+
+        if p464 == "cancel" then
+            if u442 then
+                u442:Disconnect();
+                u442 = nil;
+            end;
+
+            if u443 then
+                u443.Visible = false;
+            end;
+
+            if u441 then
+                u441.Visible = false;
+            end;
+
+            if not u331 then
+                u61.tossing = false;
+            end;
+        else
+            if p464 == "reset" then
+                u447 = nil;
+                u448 = false;
+                u139 = {};
+
+                return;
+            end;
+
+            if p464 == "stroke" then
+                u448 = true;
+
+                return;
+            end;
+
+            if p464 == "save" then
+                remember();
+
+                return;
+            end;
+
+            if p464 == "all" then
+                remember();
+                capture(0, 0, 539, 347);
+
+                return;
+            end;
+
+            if p464 == "undo" and #u139 > 0 then
+                u447 = nil;
+                u448 = false;
+                local table_remove_ret = table.remove(u139);
+
+                for i, v in table_remove_ret.tiles do
+                    local v465 = v[1];
+                    local v466 = v[2];
+                    local v467 = v[3];
+                    local v468 = i;
+
+                    for i2 = 0, v466 - 1 do
+                        local v469 = v468 + i2 * 540;
+                        local v470;
+
+                        if v467 then
+                            table.move(v467, 1 + i2 * v465, (i2 + 1) * v465, v469, table_create_ret);
+                            table.move(v467, 1 + (v466 + i2) * v465, (v466 + i2 + 1) * v465, v469, table_create_ret2);
+                            v470 = i2;
+                        else
+                            v470 = i2;
+
+                            for i3 = v469, v469 + v465 - 1 do
+                                table_create_ret[i3] = 0;
+                                table_create_ret2[i3] = Vector3.new(0, 0, 0);
+                                local _ = i3;
+                            end;
+                        end;
+                    end;
+                end;
+
+                u137 = table_remove_ret.amounts;
+                u438 = table_remove_ret.spots;
+                u439 = table_remove_ret.drops;
+                u444 = table_remove_ret.x;
+                u445 = table_remove_ret.y;
+                u130 = table_remove_ret.work;
+                u131 = table_remove_ret.required;
+
+                if u442 then
+                    u442:Disconnect();
+                    u442 = nil;
+                end;
+
+                if u443 then
+                    u443.Visible = false;
+                end;
+
+                if u441 then
+                    u441.Visible = false;
+                end;
+
+                if not u331 then
+                    u61.tossing = false;
+                end;
+
+                if u441 then
+                    u441.Visible = false;
+                end;
+
+                local wet = table_remove_ret.wet;
+
+                if wet then
+                    wet = Vector3.new(wet.R, wet.G, wet.B) * 255;
+                end;
+
+                u327.Visible = wet ~= nil;
+                u328.Visible = wet ~= nil;
+
+                if wet then
+                    u327.BackgroundColor3 = Color3_fromRGB(wet.X, wet.Y, wet.Z);
+                    u328.BackgroundColor3 = u327.BackgroundColor3:Lerp(u1, 0.18);
+                end;
+
+                render(0, 0, 539, 347);
+            end;
+        end;
+    end;
+
+    local function dab(p471, p472) -- Line: 861
+        -- upvalues: u438 (ref), u439 (ref), u446 (copy), u444 (ref), math_clamp (ref), u445 (ref), capture (copy), u187 (ref), table_create_ret (ref), table_create_ret2 (ref), render (copy), u61 (ref), launch (copy)
+        local v473 = u438[p471];
+
+        if not v473 then
+            u439 = u439 + 1;
+            local v474 = u446[(u439 - 1) % 9 + 1];
+            v473 = {
+                math_clamp(u444 + v474[1], 54, 485),
+                math_clamp(u445 + v474[2], 54, 293),
+                0,
+                (p471 * 2.39 + u439 * 0.78) % 6.28
+            };
+            u438[p471] = v473;
+        end;
+
+        v473[3] = v473[3] + 1;
+        local v475 = v473[1];
+        local v476 = v473[2];
+        local v477 = math.min(8, (v473[3] - 1) * 2) + 39;
+        capture(v475 - v477 - 4, v476 - v477 - 4, v475 + v477 + 4, v476 + v477 + 4);
+        local v478 = v473[4];
+        local v479 = u187[p471][5];
+
+        for i = v476 - v477 - 4, v476 + v477 + 4 do
+            local v480 = i;
+
+            for i2 = v475 - v477 - 4, v475 + v477 + 4 do
+                local v481 = (i2 - v475) / v477;
+                local v482 = (v480 - v476) / v477;
+                local v483;
+
+                if v481 * v481 * 1.04 + v482 * v482 * 0.96 + v481 * v482 * 0.065 >= 1.08 then
+                    v483 = i2;
+                else
+                    local math_atan2_ret = math.atan2(v482, v481);
+                    local v484 = (v481 * v481 * 1.04 + v482 * v482 * 0.96 + v481 * v482 * 0.065) * (math.sin(math_atan2_ret * 3 + v478) * 0.047 + 1 + math.cos(math_atan2_ret * 5 - v478) * 0.019);
+
+                    if v484 < 1 then
+                        local v485 = i2 + v480 * 540 + 1;
+                        local v486 = (1 - v484) ^ 0.47;
+                        local v487 = table_create_ret[v485];
+                        local v488 = v486 * (math.sin(6 * v484 + v481 * 2 + v478) * 0.05 + 1.12 + 0.09 * v481);
+                        local v489 = math.max(v487, v488) + math.min(v487, v488) * 0.13;
+                        local math_min_ret = math.min(1, v486 * 3);
+                        table_create_ret2[v485] = v487 > 0.001 and (table_create_ret2[v485] / v487):Lerp(v479, math_min_ret) * v489 or v479 * v489;
+                        table_create_ret[v485] = v489;
+                        v483 = i2;
+                    else
+                        v483 = i2;
+                    end;
+                end;
+            end;
+        end;
+
+        render(v475 - v477 - 4, v476 - v477 - 4, v475 + v477 + 4, v476 + v477 + 4, p472);
+
+        if p472 then
+            u61.hintPosition(v475, v476);
+            launch(p471, v475, v476, v477);
+        end;
+    end;
+
+    local table_create_ret7 = table.create(9801, 0);
+    local table_create_ret8 = table.create(99, 0);
+
+    for i = -49, 49 do
+        local math_sqrt_ret = math.sqrt(2401 - i * i);
+        table_create_ret8[i + 50] = math.floor(math_sqrt_ret);
+        local v490 = i;
+
+        for i2 = -49, 49 do
+            local v491 = (i2 * i2 + v490 * v490) / 2401;
+            local v492;
+
+            if v491 < 1 then
+                table_create_ret7[(v490 + 49) * 99 + i2 + 50] = (1 - v491) ^ 2 * (v491 * 2 + 1);
+                v492 = i2;
+            else
+                v492 = i2;
+            end;
+        end;
+    end;
+
+    return wipe, dab, function(p493: number, p494: number, p495: number, p496: number, p497: any) -- Line: 901, Name: stroke
+        -- upvalues: u331 (copy), u333 (ref), u130 (ref), table_create_ret (ref), table_create_ret2 (ref), table_create_ret3 (copy), table_create_ret4 (copy), table_create_ret7 (copy), table_create_ret8 (copy), u140 (ref), u448 (ref), remember (copy), capture (copy), mark (copy), u438 (ref), u439 (ref), u444 (ref), math_clamp (ref), u445 (ref), u129 (ref), u131 (ref), u182 (ref), u180 (ref), u175 (ref), u100 (ref), u181 (ref), u61 (ref), u327 (ref), u328 (ref), Color3_fromRGB (ref), u1 (ref), u325 (ref), u326 (ref), u83 (ref), u324 (ref), play (ref)
+        local math_sqrt_ret = math.sqrt(p495 * p495 + p496 * p496);
+        local math_max_ret = math.max(6, p493 - 49);
+        local math_min_ret = math.min(533, p493 + 49);
+        local math_max_ret2 = math.max(6, p494 - 49);
+        local math_min_ret2 = math.min(341, p494 + 49);
+        local v498 = p495 / math_sqrt_ret;
+        local v499 = p496 / math_sqrt_ret;
+        local v500 = (math.min(1, (u331 and u333 or u130) / 300) * 0.115 + 0.018) * math_sqrt_ret / 10;
+        local v501 = table_create_ret;
+        local v502 = table_create_ret2;
+        local v503 = table_create_ret3;
+        local v504 = table_create_ret4;
+        local v505 = table_create_ret7;
+        local v506 = table_create_ret8;
+        local v507 = p497 or u140;
+        local v508 = math_sqrt_ret * 0.048;
+        local v509 = Vector3.new(0, 0, 0);
+        local v510 = 0;
+        local v511 = false;
+
+        for i = math_max_ret2, math_min_ret2 do
+            local v512 = i - p494;
+            local v513 = v506[v512 + 50];
+            local v514 = i * 540 + 1;
+            local v515 = (v512 + 49) * 99 + 50 - p493;
+            local v516 = v512 * v499;
+            local v517 = v512 * v498;
+            local v518 = v512 * v512;
+            local v519 = i;
+
+            for i2 = math.max(math_max_ret, p493 - v513), math.min(math_min_ret, p493 + v513) do
+                local v520 = v514 + i2;
+                local v521 = i2 - p493;
+                local v522 = (v521 * v498 + v516) / 49;
+                local v523 = (v517 - v521 * v499) / 49;
+                local v524 = v501[v520];
+                local v525 = v505[v515 + i2];
+                local v526;
+
+                if v525 == 0 and v522 * v522 + v523 * v523 >= 1 then
+                    v503[v520] = v524;
+                    v504[v520] = v502[v520];
+                    v526 = i2;
+                else
+                    local v527 = math_sqrt_ret * v525 * (0.88 - v523 * 0.28 * v523);
+                    local v528 = v523 * v522 * v527 * 0.92;
+                    local v529 = i2 - v498 * v527 + v499 * v528;
+                    local v530 = v519 - v499 * v527 - v498 * v528;
+                    local v531 = v529 < 0 and 0 or (v529 > 538 and 538 or v529);
+                    local v532 = v530 < 0 and 0 or (v530 > 346 and 346 or v530);
+                    local v533 = v531 // 1;
+                    local v534 = v532 // 1;
+                    local v535 = v534 * 540 + v533 + 1;
+                    local v536 = v535 + 540;
+                    local v537 = v501[v535];
+                    local v538 = v501[v535 + 1];
+                    local v539 = v501[v536];
+                    local v540 = v501[v536 + 1];
+
+                    if v524 == 0 and (v537 == 0 and (v538 == 0 and (v539 == 0 and v540 == 0))) then
+                        v503[v520] = 0;
+                        v504[v520] = Vector3.new(0, 0, 0);
+                        v526 = i2;
+                    else
+                        local v541 = v531 - v533;
+                        local v542 = v532 - v534;
+                        local v543 = (v537 * (1 - v541) + v538 * v541) * (1 - v542) + (v539 * (1 - v541) + v540 * v541) * v542;
+
+                        if v524 + v543 > 0.006 then
+                            v511 = true;
+                            local v544 = v502[v520];
+
+                            if v524 > 0.11 and v521 * v521 + v518 < 1561 then
+                                v510 = v510 + 1;
+                                v509 = v509 + v544 / v524;
+                            end;
+
+                            local v545 = v502[v535];
+                            local v546 = v502[v536];
+                            local v547 = v545 + (v502[v535 + 1] - v545) * v541;
+                            local v548 = v546 + (v502[v536 + 1] - v546) * v541;
+                            local v549 = v543 * 0.9 + v524 * 0.1;
+                            local v550 = v549 * (v522 * v525 * v508 + 1) * 0.93 + (v501[v520 - 1] + v501[v520 + 1] + v501[v520 - 540] + v501[v520 + 540]) * 0.25 * 0.07;
+                            local v551 = v550 > 1.55 and 1.55 or v550;
+                            v503[v520] = v551;
+                            local v552 = v544 * 0.1 + (v547 + (v548 - v547) * v542) * 0.9;
+                            v504[v520] = (v552 + (v507 * v549 - v552) * (v500 * v525)) * (v551 / (v549 > 0.0001 and v549 and v549 or 0.0001));
+                            v526 = i2;
+                        else
+                            v503[v520] = 0;
+                            v504[v520] = Vector3.new(0, 0, 0);
+                            v526 = i2;
+                        end;
+                    end;
+                end;
+            end;
+        end;
+
+        if v511 then
+            if u448 and not u331 then
+                remember();
+            end;
+
+            capture(math_max_ret, math_max_ret2, math_min_ret, math_min_ret2);
+
+            for i = math_max_ret2, math_min_ret2 do
+                local v553 = v506[i - p494 + 50];
+                local v554 = i * 540 + math.max(math_max_ret, p493 - v553) + 1;
+                local v555 = i * 540 + math.min(math_min_ret, p493 + v553) + 1;
+                table.move(v503, v554, v555, v554, v501);
+                table.move(v504, v554, v555, v554, v502);
+                local _ = i;
+            end;
+
+            mark(p493, p494);
+        end;
+
+        if v511 and v510 > 45 then
+            table.clear(u438);
+            u439 = 0;
+            u444 = math_clamp(p493, 65, 475);
+            u445 = math_clamp(p494, 65, 283);
+
+            if u331 then
+                u333 = u333 + math_sqrt_ret * math.min(1, v510 / 850);
+
+                return v511;
+            end;
+
+            local v556;
+
+            if u129 > 0 then
+                v556 = u130 < u131;
+            else
+                v556 = false;
+            end;
+
+            u130 = u130 + math_sqrt_ret * math.min(1, v510 / 850);
+
+            if v556 then
+                local v557;
+
+                if u129 > 0 then
+                    v557 = u130 < u131;
+                else
+                    v557 = false;
+                end;
+
+                if not v557 then
+                    u182.Visible = u129 == 0;
+                    u180.Text = u175 .. " / " .. u100;
+                    local v558;
+
+                    if u129 > 0 then
+                        v558 = u130 < u131;
+                    else
+                        v558 = false;
+                    end;
+
+                    u181.Text = v558 and "Drag through the paint" or "";
+
+                    if u61.hintStep then
+                        u61.hintStep();
+                    end;
+                end;
+            end;
+
+            local v559 = v509 / v510;
+            u327.Visible = v559 ~= nil;
+            u328.Visible = v559 ~= nil;
+
+            if v559 then
+                u327.BackgroundColor3 = Color3_fromRGB(v559.X, v559.Y, v559.Z);
+                u328.BackgroundColor3 = u327.BackgroundColor3:Lerp(u1, 0.18);
+            end;
+
+            u325 = os.clock();
+            u326 = u326 + (math.min(1, math_sqrt_ret / 12) * math.min(1, v510 / 850) - u326) * 0.28;
+
+            if u83.Stir then
+                u83.Stir.Volume = u326 * 0.27 + 0.08;
+                u83.Stir.PlaybackSpeed = u326 * 0.31 + 0.83;
+            end;
+
+            if u325 - u324 > 0.135 - u326 * 0.05 then
+                local Stir = u83.Stir;
+                local v560;
+
+                if Stir and Stir.IsReady then
+                    if Stir.IsPlaying then
+                        v560 = true;
+                    else
+                        Stir.TimePosition = 0;
+                        Stir:Play();
+                        v560 = true;
+                    end;
+                else
+                    v560 = false;
+                end;
+
+                if not v560 then
+                    play(nil, u326 * 0.14 + 0.18, u326 * 0.72 + 1.55);
+                end;
+
+                u324 = u325;
+            end;
+        end;
+
+        return v511;
+    end, render, function(p561) -- Line: 1071
+        -- upvalues: u333 (ref), u444 (ref), u445 (ref)
+        u333 = 0;
+
+        if p561 then
+            u444 = 210;
+            u445 = 165;
+        end;
+    end, function() -- Line: 988, Name: halve
+        -- upvalues: table_create_ret (ref), u440 (ref), AssetService (ref), Vector2_new (ref), u441 (ref), u332 (copy), UDim2_fromOffset (ref), buffer_create_ret (copy), table_create_ret2 (ref), u444 (ref), math_clamp (ref), u445 (ref), u438 (ref), u439 (ref), render (copy), u442 (ref), u443 (ref), u331 (copy), u61 (ref), u157 (ref), u78 (ref), u76 (ref), RunService (ref)
+        local table_create_ret9 = table.create(540, 0);
+        local v562 = 0;
+
+        for i = 1, 187920 do
+            local v563 = table_create_ret[i];
+            local v564;
+
+            if v563 > 0.027 then
+                local v565 = (i - 1) % 540 + 1;
+                table_create_ret9[v565] = table_create_ret9[v565] + v563;
+                v562 = v562 + v563;
+                v564 = i;
+            else
+                v564 = i;
+            end;
+        end;
+
+        if v562 <= 0 then
+            return;
+        end;
+
+        local v566 = v562 * 0.5;
+        local v567 = 1;
+
+        while v567 < 540 and table_create_ret9[v567] < v566 do
+            v566 = v566 - table_create_ret9[v567];
+            v567 = v567 + 1;
+        end;
+
+        local v568 = v566 / math.max(0.00001, table_create_ret9[v567]);
+
+        if not u440 then
+            u440 = AssetService:CreateEditableImage({
+                Size = Vector2_new(540, 348)
+            });
+
+            if u440 then
+                local v569 = {
+                    BackgroundTransparency = 1,
+                    ZIndex = 7,
+                    Size = UDim2_fromOffset(720, 464),
+                    ImageContent = Content.fromObject(u440)
+                };
+                local ImageLabel2 = Instance.new("ImageLabel");
+
+                for i, v in v569 do
+                    ImageLabel2[i] = v;
+                end;
+
+                ImageLabel2.Parent = u332;
+                u441 = ImageLabel2;
+            end;
+        end;
+
+        local v570 = u440 and buffer.create(751680);
+        local v571 = 348;
+        local v572 = 0;
+        local v573 = 0;
+        local v574 = 0;
+
+        for i = 0, 347 do
+            local v575 = i * 540;
+
+            if v570 then
+                buffer.copy(v570, (v575 + v567) * 4, buffer_create_ret, (v575 + v567) * 4, (540 - v567) * 4);
+            end;
+
+            local v576 = i;
+
+            for i2 = 1, 540 do
+                local v577 = v575 + i2;
+                local v578;
+
+                if v567 < i2 then
+                    if table_create_ret[v577] > 0.027 then
+                        v571 = math.min(v571, v576);
+                        v572 = math.max(v572, v576);
+                    end;
+
+                    table_create_ret[v577] = 0;
+                    table_create_ret2[v577] = Vector3.new(0, 0, 0);
+                    v578 = i2;
+                else
+                    if i2 == v567 then
+                        local v579 = table_create_ret;
+                        v579[v577] = v579[v577] * v568;
+                        local v580 = table_create_ret2;
+                        v580[v577] = v580[v577] * v568;
+                    end;
+
+                    local v581 = table_create_ret[v577];
+
+                    if v581 > 0.027 then
+                        v573 = v573 + i2 * v581;
+                        v574 = v574 + v576 * v581;
+                        v578 = i2;
+                    else
+                        v578 = i2;
+                    end;
+                end;
+            end;
+        end;
+
+        u444 = math_clamp(math.round(v573 / (v562 * 0.5)), 65, 475);
+        u445 = math_clamp(math.round(v574 / (v562 * 0.5)), 65, 283);
+        table.clear(u438);
+        u439 = 0;
+        render(v567 - 8, 0, 539, 347);
+
+        if u440 then
+            if u442 then
+                u442:Disconnect();
+                u442 = nil;
+            end;
+
+            if u443 then
+                u443.Visible = false;
+            end;
+
+            if u441 then
+                u441.Visible = false;
+            end;
+
+            if not u331 then
+                u61.tossing = false;
+            end;
+
+            u440:WritePixelsBuffer(Vector2_new(0, 0), Vector2_new(540, 348), v570);
+
+            if not u443 then
+                local v582 = {
+                    Name = "TossKnife",
+                    BackgroundTransparency = 1,
+                    ZIndex = 24,
+                    ImageContent = Content.fromObject(u157),
+                    Size = UDim2_fromOffset(90, 221)
+                };
+                local ImageLabel2 = Instance.new("ImageLabel");
+
+                for i, v in v582 do
+                    ImageLabel2[i] = v;
+                end;
+
+                ImageLabel2.Parent = u332;
+                u443 = ImageLabel2;
+            end;
+
+            local u583 = v567 * 720 / 540;
+            local u584 = (v571 + v572) * 232 / 348;
+            local math_max_ret = math.max(40, (v572 - v571) * 232 / 348);
+            u441.AnchorPoint = Vector2_new(v567 / 540, u584 / 464);
+            u441.Size = UDim2_fromOffset(720, 464);
+            u441.Position = UDim2_fromOffset(u583, u584);
+            u441.ImageTransparency = 0;
+            u441.Visible = true;
+            u443.Visible = true;
+
+            if not u331 then
+                u61.tossing = true;
+            end;
+
+            local u585 = 0;
+
+            local function frame(p586) -- Line: 1046
+                -- upvalues: u331 (ref), u585 (ref), u78 (ref), u76 (ref), u332 (ref), u442 (ref), u443 (ref), u441 (ref), u61 (ref), math_clamp (ref), u583 (copy), UDim2_fromOffset (ref), u584 (copy), math_max_ret (copy)
+                if not (u331 or (u585 >= 0.26 or u585 + p586 < 0.26)) then
+                    u78 = u78 % 4 + 1;
+                    local u587 = u76[u78 + 0];
+                    u587:Stop();
+                    u587.TimePosition = 0;
+                    u587.PlaybackSpeed = 3.55;
+                    u587.Volume = 0.19;
+                    u587:Play();
+                    task.delay(0.068, function() -- Line: 103
+                        -- upvalues: u587 (copy)
+                        u587:Stop();
+                    end);
+                end;
+
+                u585 = u585 + p586;
+
+                if u585 >= 0.55 or not u332.Parent then
+                    if u442 then
+                        u442:Disconnect();
+                        u442 = nil;
+                    end;
+
+                    if u443 then
+                        u443.Visible = false;
+                    end;
+
+                    if u441 then
+                        u441.Visible = false;
+                    end;
+
+                    if not u331 then
+                        u61.tossing = false;
+                    end;
+
+                    return;
+                end;
+
+                local math_min_ret = math.min(1, u585 / 0.19);
+                local v588 = math_min_ret * math_min_ret * (3 - math_min_ret * 2);
+                local v589 = math_clamp((u585 - 0.13) / 0.13, 0, 1);
+                local v590 = math_clamp((u585 - 0.26) / 0.29, 0, 1);
+                local math_sin_ret = math.sin(v590 * 3.141592653589793);
+                local v591 = v589 * 13 + (760 - u583) * v590 ^ 1.55;
+                local v592 = -math_sin_ret * 68 + v590 * v590 * 92;
+                local v593 = v589 * (1 - v590) ^ 3;
+                u441.Position = UDim2_fromOffset(u583 + v591, u584 + v592);
+                u441.Size = UDim2_fromOffset((1 - v593 * 0.18 + math_sin_ret * 0.17) * 720, (v593 * 0.07 + 1 - math_sin_ret * 0.14) * 464);
+                u441.ImageTransparency = v590 ^ 4;
+                u443.Rotation = 13 - v588 * 9 - v590 * 32;
+                local math_rad_ret = math.rad(u443.Rotation);
+                u443.Position = UDim2_fromOffset(u583 + v591 - 45 + math.cos(math_rad_ret) * 18 - math.sin(math_rad_ret) * 71, u584 + (math_max_ret + 18) * (1 - v588) - math_max_ret * 0.42 * v588 + v592 - 110 + math.sin(math_rad_ret) * 18 + math.cos(math_rad_ret) * 71);
+                u443.ImageTransparency = v590 ^ 3;
+            end;
+
+            frame(0);
+            u442 = RunService.RenderStepped:Connect(frame);
+        end;
+    end, journal, draw;
+end;
+
+local u594, u595, u596, _, u597, u598, u599, u600 = surface(v149, false, v127);
+local u601 = {
+    used = 0,
+    cost = 0,
+    slow = false,
+    owe = false,
+    catch = 0
+};
+
+function u601.frame() -- Line: 1081
+    -- upvalues: u601 (copy)
+    if u601.used > 0 then
+        local v602 = u601;
+        v602.cost = v602.cost + (u601.used - u601.cost) * 0.12;
+    end;
+
+    u601.used = 0;
+    u601.drew = false;
+
+    if u601.cost > 0.011 then
+        u601.slow = true;
+
+        return;
+    end;
+
+    if u601.cost < 0.0052 then
+        u601.slow = false;
+    end;
+end;
+
+u61.pace = u601;
+
+local function update() -- Line: 1087
+    -- upvalues: u140 (ref), u129 (ref), u141 (ref), u187 (copy), u137 (ref), PaintLibrary (copy), u136 (ref), u182 (copy), u180 (copy), u175 (ref), u100 (copy), u181 (copy), u130 (ref), u131 (ref), u61 (copy)
+    u140 = Vector3.new(0, 0, 0);
+    u129 = 0;
+    u141 = 0;
+
+    for i, v in u187 do
+        local v603 = u137[i] or 0;
+        v[3].Visible = v603 > 0;
+        v[4].Text = v603 < 0.001 and "<0.001" or "×" .. string.format("%g", math.round(v603 * 1000) / 1000);
+        v[4].TextScaled = false;
+        v[4].TextSize = 10;
+        u129 = u129 + v603;
+        u140 = u140 + v[5] * v603;
+
+        if v603 > 0 then
+            u141 = u141 + 1;
+        end;
+    end;
+
+    u140 = PaintLibrary.mix(u137, u136);
+    u182.Visible = u129 == 0;
+    u180.Text = u175 .. " / " .. u100;
+    local v604;
+
+    if u129 > 0 then
+        v604 = u130 < u131;
+    else
+        v604 = false;
+    end;
+
+    u181.Text = v604 and "Drag through the paint" or "";
+
+    if u61.hintStep then
+        u61.hintStep();
+    end;
+end;
+
+local u605 = {};
+
+local function flush() -- Line: 1101
+    -- upvalues: u61 (copy), u605 (ref)
+    if u61.token and (not u61.bot and #u605 > 0) then
+        u61.remote:FireServer("motion", u61.token, u605);
+    end;
+
+    u605 = {};
+end;
+
+local function transmit(p606) -- Line: 1105
+    -- upvalues: u61 (copy), u605 (ref), u137 (ref)
+    if not u61.token or u61.bot then
+        return;
+    end;
+
+    if u61.token and (not u61.bot and #u605 > 0) then
+        u61.remote:FireServer("motion", u61.token, u605);
+    end;
+
+    u605 = {};
+    local table_create_ret = table.create(10, 0);
+    table_create_ret[1] = u137[1] or 0;
+    table_create_ret[2] = u137[2] or 0;
+    table_create_ret[3] = u137[3] or 0;
+    table_create_ret[4] = u137[4] or 0;
+    table_create_ret[5] = u137[5] or 0;
+    table_create_ret[6] = u137[6] or 0;
+    table_create_ret[7] = u137[7] or 0;
+    table_create_ret[8] = u137[8] or 0;
+    table_create_ret[9] = u137[9] or 0;
+    table_create_ret[10] = p606;
+    u61.remote:FireServer("paint", u61.token, table_create_ret);
+end;
+
+local function save() -- Line: 1113
+    -- upvalues: u599 (copy)
+    u599("save");
+end;
+
+local function rebuild(p607) -- Line: 1114
+    -- upvalues: transmit (copy), u594 (copy), u327 (copy), u328 (copy), u130 (ref), u131 (ref), update (copy), u597 (copy), u129 (ref), u137 (ref), u595 (copy)
+    if not p607 then
+        transmit(0);
+    end;
+
+    u594();
+    u327.Visible = false;
+    u328.Visible = false;
+    u130 = 0;
+    u131 = 145;
+    update();
+    u597(true);
+
+    if u129 > 0 then
+        for i = 1, 9 do
+            local v608;
+
+            if (u137[i] or 0) > 0 then
+                u595(i);
+                v608 = i;
+            else
+                v608 = i;
+            end;
+        end;
+    end;
+end;
+
+local function clear() -- Line: 1121
+    -- upvalues: u61 (copy), u599 (copy), u137 (ref), rebuild (copy)
+    u61.hintStep(-1);
+    u599("reset");
+    u137 = {};
+    rebuild(true);
+end;
+
+for i, v in u187 do
+    v[1].Activated:Connect(function() -- Line: 1125
+        -- upvalues: u133 (ref), u135 (ref), u129 (ref), u599 (copy), u61 (copy), i (copy), u137 (ref), u130 (ref), u131 (ref), update (copy), u595 (copy), transmit (copy), u83 (copy), play (copy), v (copy), UDim2_fromOffset (copy), TweenService (copy)
+        if u133 or u135 then
+            return;
+        end;
+
+        if u129 > 99 then
+            return;
+        end;
+
+        u599("cancel");
+        u61.hintStep(i);
+        u599("save");
+        u137[i] = (u137[i] or 0) + 1;
+        u130 = 0;
+        u131 = 145;
+        update();
+        u595(i, true);
+        transmit(i);
+        local Drop = u83.Drop;
+        local v609;
+
+        if Drop and Drop.IsReady then
+            Drop.TimePosition = 0;
+            Drop:Play();
+            v609 = true;
+        else
+            v609 = false;
+        end;
+
+        if not v609 then
+            play(nil, 0.58);
+        end;
+
+        local v610 = v[2];
+        v610.Size = UDim2_fromOffset(56, 39);
+        v610.Position = UDim2_fromOffset(-2, 10);
+        TweenService:Create(v610, TweenInfo.new(0.32, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+            Position = UDim2_fromOffset(0, 0),
+            Size = UDim2_fromOffset(52, 52)
+        }):Play();
+    end);
+end;
+
+local u611 = nil;
+
+local function position(p612) -- Line: 1136
+    -- upvalues: Vector2_new (copy), u150 (copy), math_clamp (copy)
+    local v613 = (Vector2_new(p612.X, p612.Y) - u150.AbsolutePosition) / u150.AbsoluteSize;
+
+    return Vector2_new(math_clamp(v613.X, 0, 1) * 540, math_clamp(v613.Y, 0, 1) * 348);
+end;
+
+local u614 = nil;
+u150.InputBegan:Connect(function(p615) -- Line: 1141
+    -- upvalues: u133 (ref), u135 (ref), u138 (ref), u599 (copy), u611 (ref), Vector2_new (copy), u150 (copy), math_clamp (copy), u614 (ref)
+    if u133 or (u135 or u138) then
+        return;
+    end;
+
+    if p615.UserInputType == Enum.UserInputType.MouseButton1 or p615.UserInputType == Enum.UserInputType.Touch then
+        u599("cancel");
+        u599("stroke");
+        u138 = p615;
+        local Position = p615.Position;
+        local v616 = (Vector2_new(Position.X, Position.Y) - u150.AbsolutePosition) / u150.AbsoluteSize;
+        u611 = Vector2_new(math_clamp(v616.X, 0, 1) * 540, math_clamp(v616.Y, 0, 1) * 348);
+        u614 = u611;
+    end;
+end);
+UserInputService.InputEnded:Connect(function(p617) -- Line: 1147
+    -- upvalues: u138 (ref), u614 (ref), u158 (copy)
+    if u138 == p617 or u138 and (u138.UserInputType == Enum.UserInputType.MouseButton1 and p617.UserInputType == Enum.UserInputType.MouseButton1) then
+        u138 = nil;
+
+        if p617.UserInputType == Enum.UserInputType.Touch then
+            u614 = nil;
+            u158.Visible = false;
+        end;
+    end;
+end);
+UserInputService.InputChanged:Connect(function(p618) -- Line: 1153
+    -- upvalues: u138 (ref), u614 (ref), Vector2_new (copy), u150 (copy), math_clamp (copy)
+    if p618.UserInputType == Enum.UserInputType.MouseMovement and (not u138 or u138.UserInputType ~= Enum.UserInputType.Touch) or p618 == u138 then
+        local Position = p618.Position;
+        local v619 = (Vector2_new(Position.X, Position.Y) - u150.AbsolutePosition) / u150.AbsoluteSize;
+        u614 = Vector2_new(math_clamp(v619.X, 0, 1) * 540, math_clamp(v619.Y, 0, 1) * 348);
+    end;
+end);
+local u620 = 0;
+RunService.RenderStepped:Connect(function() -- Line: 1157
+    -- upvalues: u601 (copy), u138 (ref), u611 (ref), u614 (ref), u600 (copy), u61 (copy), u620 (ref), u605 (ref), u83 (copy), u325 (ref), u326 (ref), u158 (copy), u135 (ref), u133 (ref), math_clamp (copy), UDim2_fromOffset (copy), u129 (ref), u596 (copy)
+    u601.frame();
+    local v621 = u138 and (u611 and u614) and (u614 - u611).Magnitude > 34;
+
+    if v621 then
+        u601.catch = 10;
+    elseif u601.catch > 0 then
+        local v622 = u601;
+        v622.catch = v622.catch - 1;
+    end;
+
+    if u601.owe and not v621 then
+        local os_clock_ret = os.clock();
+        u600();
+        u601.owe = false;
+        u601.drew = true;
+        local v623 = u601;
+        v623.used = v623.used + (os.clock() - os_clock_ret);
+    end;
+
+    if u61.token and (not u61.bot and os.clock() - u620 > 0.075) then
+        u620 = os.clock();
+
+        if u61.token and (not u61.bot and #u605 > 0) then
+            u61.remote:FireServer("motion", u61.token, u605);
+        end;
+
+        u605 = {};
+    end;
+
+    if u83.Stir and (u83.Stir.IsPlaying and os.clock() - u325 > 0.11) then
+        u83.Stir:Stop();
+    end;
+
+    if os.clock() - u325 > 0.14 then
+        u326 = 0;
+    end;
+
+    if not u614 then
+        return;
+    end;
+
+    local v624;
+
+    if u614.X > 0 and (u614.Y > 0 and u614.X < 540) then
+        v624 = u614.Y < 348;
+    else
+        v624 = false;
+    end;
+
+    u158.Visible = not (u61.tossing or (u135 or u133)) and (v624 or u138 ~= nil);
+
+    if not u158.Visible then
+        return;
+    end;
+
+    local v625 = u138 and (u611 and math_clamp((u614.X - u611.X) * 1.5, -38, 38)) or -4;
+    local v626 = u158;
+    v626.Rotation = v626.Rotation + (v625 - u158.Rotation) * 0.22;
+    local math_rad_ret = math.rad(u158.Rotation);
+    u158.Position = UDim2_fromOffset(u614.X * 720 / 540 - 45 + math.cos(math_rad_ret) * 26 - math.sin(math_rad_ret) * 102, 124 + u614.Y * 464 / 348 - 110 + math.sin(math_rad_ret) * 26 + math.cos(math_rad_ret) * 102);
+
+    if u138 and (u611 and u129 > 0) then
+        local v627 = u614 - u611;
+
+        if v627.Magnitude < 2 or u601.slow and u601.drew then
+            return;
+        end;
+
+        local os_clock_ret = os.clock();
+        local math_ceil_ret = math.ceil(v627.Magnitude / 12);
+        local v628 = false;
+
+        for i = 1, math.min(4, math_ceil_ret) do
+            local v629 = u614 - u611;
+
+            if v629.Magnitude < 1 then
+                break;
+            end;
+
+            local v630 = v629.Unit * math.min(12, v629.Magnitude);
+
+            if u61.token and not u61.bot then
+                if #u605 >= 15 then
+                    if u61.token and (not u61.bot and #u605 > 0) then
+                        u61.remote:FireServer("motion", u61.token, u605);
+                    end;
+
+                    u605 = {};
+                end;
+
+                if #u605 == 0 or (u605[#u605] - Vector3.new(u611.X, u611.Y, 1)).Magnitude > 0.1 then
+                    local Vector3_new_ret = Vector3.new(u611.X, u611.Y, 0);
+                    table.insert(u605, Vector3_new_ret);
+                end;
+
+                local Vector3_new_ret = Vector3.new(u611.X + v630.X, u611.Y + v630.Y, 1);
+                table.insert(u605, Vector3_new_ret);
+            end;
+
+            u611 = u611 + v630;
+            v628 = u596(math.round(u611.X), math.round(u611.Y), v630.X, v630.Y) and true or v628;
+
+            if os.clock() - os_clock_ret > 0.02 then
+                break;
+            end;
+
+            local _ = i;
+        end;
+
+        if v628 then
+            if u601.slow and u601.catch == 0 then
+                u601.owe = true;
+            else
+                u600();
+                u601.owe = false;
+            end;
+        end;
+
+        local v631 = u601;
+        v631.used = v631.used + (os.clock() - os_clock_ret);
+    end;
+end);
+local v632 = {
+    BorderSizePixel = 0,
+    ZIndex = 10,
+    Position = UDim2_fromOffset(0, 714),
+    Size = UDim2_fromOffset(720, 48),
+    BackgroundColor3 = u1
+};
+local Frame12 = Instance.new("Frame");
+
+for i, v in v632 do
+    Frame12[i] = v;
+end;
+
+Frame12.Parent = Frame4;
+Frame12.BackgroundTransparency = 1;
+local v633 = {
+    BorderSizePixel = 0,
+    ZIndex = 15,
+    Position = UDim2_fromOffset(0, 40),
+    Size = UDim2_fromOffset(720, 735),
+    BackgroundColor3 = u1
+};
+local Frame13 = Instance.new("Frame");
+
+for i, v in v633 do
+    Frame13[i] = v;
+end;
+
+Frame13.Parent = Frame4;
+Frame13.BackgroundTransparency = 1;
+Frame13.Visible = false;
+local u634 = card(Frame13, 0, 0, 720, 177, 16);
+make("UIStroke", u634, {
+    Name = "Edge",
+    Thickness = 1.5,
+    Color = u1,
+    ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+});
+local u635 = box(u634, 14, 12, 346, 75, u1, 8, 18);
+u635:SetAttribute("Paint", true);
+local u636 = box(u634, 360, 12, 346, 75, u1, 8, 18);
+u636:SetAttribute("Paint", true);
+local u637 = label(u634, "", 14, 88, 340, 23, 13, u3, true, true);
+local u638 = label(u634, "", 366, 88, 330, 23, 13, u3, true, true);
+local u639 = label(u634, "", 130, 106, 460, 51, 32, u2, true);
+local v640 = box(Frame13, 0, 554, 720, 110, u1, 16, 19);
+local u641 = label(v640, "", 0, 21, 720, 64, 18, u2, true);
+
+local function refresh() -- Line: 1209
+    -- upvalues: u142 (ref), table_clone_ret (copy), u132 (ref), u154 (copy), PaintLibrary (copy), u155 (copy), u153 (copy), u151 (copy), u156 (copy), u146 (copy)
+    u142 = Color3.fromHex(table_clone_ret[u132][2]);
+    u154.Text = (PaintLibrary.winter[u132] and "❄  " or "") .. table_clone_ret[u132][1];
+    u155.Text = "#" .. table_clone_ret[u132][2];
+    u153.BackgroundColor3 = u142;
+    u151.BackgroundColor3 = u142;
+    u156.Text = PaintLibrary.winter[u132] and "Goal   90%" or (u146[u132] and "Best   " .. u146[u132] .. "%" or "");
+end;
+
+local PaintAnswers = ReplicatedStorage:WaitForChild("PaintAnswers");
+local u642 = PaintAnswers:GetAttribute("ProductId") or 0;
+local MarketplaceService2 = game:GetService("MarketplaceService");
+local u643 = nil;
+local u644 = nil;
+local u645 = nil;
+local u646 = box(Frame4, 0, 0, 720, 780, u2, 18, 80, true);
+u646.Name = "ExactRecipe";
+u646.BackgroundTransparency = 0.45;
+u646.Visible = false;
+local v647 = box(u646, 99, 211, 522, 358, u1, 24, 81);
+local u648 = label(v647, "", 10, 18, 502, 38, 26, u168, true);
+label(v647, "Start with a clear canvas. Add these drops, then stir.", 10, 62, 502, 28, 16, u3, false);
+local u649 = box(v647, 11, 106, 500, 140, u1, nil, 83);
+
+local function show(p650, p651) -- Line: 1226
+    -- upvalues: u649 (copy), u648 (copy), table_clone_ret (copy), PaintLibrary (copy), box (copy), Color3_fromRGB (copy), label (copy), u3 (copy), u136 (ref), u187 (copy), UDim2_fromOffset (copy), image (copy), renderPigment (copy), u168 (copy), u138 (ref), u646 (copy)
+    u649:ClearAllChildren();
+    u648.Text = table_clone_ret[p650][1] .. "  •  Exact recipe";
+    local v652 = PaintLibrary.palette(p650);
+    local v653 = 0;
+
+    for i = 1, 9 do
+        local v654;
+
+        if p651[i] > 0 then
+            v653 = v653 + 1;
+            v654 = i;
+        else
+            v654 = i;
+        end;
+    end;
+
+    local v655 = (500 - v653 * 118) / 2;
+
+    for i = 1, 9 do
+        local v656;
+
+        if p651[i] > 0 then
+            local v657 = box(u649, v655, 0, 112, 140, Color3_fromRGB(245, 243, 250), 16, 84);
+            label(v657, "Paint " .. i, 0, 7, 112, 22, 15, u3, true);
+
+            if p650 == u136 then
+                local v658 = u187[i][2]:Clone();
+                v658.Position = UDim2_fromOffset(21, 32);
+                v658.Size = UDim2_fromOffset(72, 72);
+                v658.ZIndex = 85;
+                v658.Parent = v657;
+            else
+                renderPigment(image(v657, 21, 32, 72, 72, 84, 84, 85), Color3.fromHex(v652[i]));
+            end;
+
+            label(v657, p651[i] .. (p651[i] == 1 and " drop" or " drops"), 0, 100, 112, 32, 19, u168, true);
+            v655 = v655 + 118;
+            v656 = i;
+        else
+            v656 = i;
+        end;
+    end;
+
+    u138 = nil;
+    u646.Visible = true;
+end;
+
+button(v647, "Got it", 76, 277, 370, 52, true, function() -- Line: 1250
+    -- upvalues: u646 (copy)
+    u646.Visible = false;
+end);
+local u659 = box(v179, 535, 62, 162, 36, u1, nil, 11);
+
+local function u660() -- Line: 1252
+    -- upvalues: u644 (ref), u133 (ref), u135 (ref), u61 (copy), u169 (ref), u643 (ref), show (copy), u132 (ref), PaintAnswers (copy), u645 (ref)
+    if u644 or (u133 or (u135 or (u61.token or u169))) then
+        return;
+    end;
+
+    if u643 then
+        show(u132, u643);
+
+        return;
+    end;
+
+    u644 = true;
+    PaintAnswers:FireServer("request", u132);
+    task.delay(12, function() -- Line: 1257
+        -- upvalues: u645 (ref), u644 (ref)
+        if not u645 then
+            u644 = false;
+        end;
+    end);
+end;
+
+u659.BackgroundTransparency = 1;
+local v661, u662, v663 = button(u659, "Show Answer", 0, 0, 162, 36, false, u660);
+local ColorSequence_new_ret2 = ColorSequence.new({
+    ColorSequenceKeypoint.new(0, Color3_fromRGB(255, 87, 134)),
+    ColorSequenceKeypoint.new(0.18, Color3_fromRGB(255, 155, 73)),
+    ColorSequenceKeypoint.new(0.34, Color3_fromRGB(255, 226, 76)),
+    ColorSequenceKeypoint.new(0.52, Color3_fromRGB(102, 245, 156)),
+    ColorSequenceKeypoint.new(0.7, Color3_fromRGB(82, 218, 255)),
+    ColorSequenceKeypoint.new(0.86, Color3_fromRGB(158, 135, 255)),
+    ColorSequenceKeypoint.new(1, Color3_fromRGB(254, 111, 225))
+});
+v663.BackgroundColor3 = Color3.fromRGB(160, 150, 175);
+v663.Position = UDim2_fromOffset(0, 4);
+make("UIGradient", v663, {
+    Rotation = 12,
+    Color = ColorSequence_new_ret2
+});
+make("UIGradient", v661, {
+    Rotation = 12,
+    Color = ColorSequence_new_ret2
+});
+u662.Position = UDim2_fromOffset(0, 0);
+u662.Size = UDim2_fromOffset(162, 36);
+u662.TextSize = 16;
+u662.TextColor3 = Color3_fromRGB(28, 22, 47);
+u662.Font = Enum.Font.GothamBlack;
+local v664 = box(v661, 0, 0, 162, 36, u1, 11, 15);
+v664.BackgroundTransparency = 0.77;
+TweenService:Create(make("UIGradient", v664, {
+    Rotation = 20,
+    Offset = Vector2.new(-1, 0),
+    Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 1),
+        NumberSequenceKeypoint.new(0.39, 1),
+        NumberSequenceKeypoint.new(0.5, 0),
+        NumberSequenceKeypoint.new(0.61, 1),
+        NumberSequenceKeypoint.new(1, 1)
+    })
+}), TweenInfo.new(1.35, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, false, 3.8), {
+    Offset = Vector2.new(1, 0)
+}):Play();
+
+local function refreshAnswer() -- Line: 1278
+    -- upvalues: u659 (copy), u642 (copy), u169 (ref), u61 (copy), u133 (ref), u662 (copy), u643 (ref)
+    local v665;
+
+    if u642 > 0 then
+        v665 = not (u169 or u61.token) and not u133;
+    else
+        v665 = false;
+    end;
+
+    u659.Visible = v665;
+    u662.Text = u643 and "VIEW RECIPE" or "SHOW ANSWER";
+end;
+
+function u61.resetAnswer() -- Line: 1282
+    -- upvalues: u643 (ref), u646 (copy), u659 (copy), u642 (copy), u169 (ref), u61 (copy), u133 (ref), u662 (copy)
+    u643 = nil;
+    u646.Visible = false;
+    local v666;
+
+    if u642 > 0 then
+        v666 = not (u169 or u61.token) and not u133;
+    else
+        v666 = false;
+    end;
+
+    u659.Visible = v666;
+    u662.Text = u643 and "VIEW RECIPE" or "SHOW ANSWER";
+end;
+
+refreshAnswer();
+MarketplaceService2.PromptProductPurchaseFinished:Connect(function(p667, p668) -- Line: 1284
+    -- upvalues: LocalPlayer (copy), u642 (copy), u645 (ref), u644 (ref)
+    if p667 == LocalPlayer.UserId and p668 == u642 then
+        u645 = nil;
+        u644 = false;
+    end;
+end);
+PaintAnswers.OnClientEvent:Connect(function(p669, p670, p671, p672) -- Line: 1287
+    -- upvalues: u644 (ref), LocalPlayer (copy), u642 (copy), u645 (ref), u133 (ref), u135 (ref), u169 (ref), u61 (copy), u181 (copy), u660 (copy), MarketplaceService2 (copy), u132 (ref), show (copy), u643 (ref), u659 (copy), u662 (copy), PaintAnswers (copy)
+    u644 = false;
+
+    if p669 ~= "credit" then
+        if p669 == "buy" and (p670 == u642 and not (u133 or (u135 or (u169 or u61.token)))) then
+            u645 = true;
+            u644 = true;
+
+            if not pcall(function() -- Line: 1295
+                -- upvalues: MarketplaceService2 (ref), LocalPlayer (ref), u642 (ref)
+                MarketplaceService2:PromptProductPurchase(LocalPlayer, u642);
+            end) then
+                u645 = nil;
+                u644 = false;
+                u181.Text = "Purchase unavailable";
+
+                return;
+            end;
+        else
+            if p669 == "show" and not (u133 or (u135 or (u169 or u61.token))) then
+                if p670 ~= u132 then
+                    u181.Text = "Answer saved";
+
+                    return;
+                end;
+
+                show(p670, p671);
+
+                if p670 == u132 then
+                    u643 = p671;
+                    local v673;
+
+                    if u642 > 0 then
+                        v673 = not (u169 or u61.token) and not u133;
+                    else
+                        v673 = false;
+                    end;
+
+                    u659.Visible = v673;
+                    u662.Text = u643 and "VIEW RECIPE" or "SHOW ANSWER";
+                end;
+
+                PaintAnswers:FireServer("ack", p672);
+
+                return;
+            end;
+
+            if p669 == "error" then
+                u181.Text = "Try again later";
+            end;
+        end;
+
+        return;
+    end;
+
+    if LocalPlayer:GetAttribute("ShopSave" .. u642) then
+        LocalPlayer:SetAttribute("ShopSave" .. u642, nil);
+
+        return;
+    end;
+
+    u645 = nil;
+
+    if u133 or (u135 or (u169 or u61.token)) then
+        u181.Text = "Answer saved";
+
+        return;
+    end;
+
+    task.delay(0.55, u660);
+end);
+
+local function start(p674) -- Line: 1306
+    -- upvalues: u61 (copy), u134 (ref), u132 (ref), u133 (ref), Frame13 (copy), u152 (copy), Frame12 (copy), u136 (ref), u100 (copy), PaintLibrary (copy), table_clone_ret (copy), paints (ref), u187 (copy), u169 (ref), UDim2_fromOffset (copy), TweenService (copy), u138 (ref), u599 (copy), u137 (ref), rebuild (copy), refresh (copy), u182 (copy), u129 (ref), u180 (copy), u175 (ref), u181 (copy), u130 (ref), u131 (ref)
+    u61.spare = nil;
+    u61.second = false;
+    u134 = u134 + 1;
+    u132 = p674;
+    u133 = false;
+    Frame13.Visible = false;
+    u152.Visible = true;
+    Frame12.Visible = true;
+    u61.resetAnswer();
+    u136 = (p674 <= u100 or PaintLibrary.winter[p674]) and p674 and p674 or table_clone_ret[p674][3];
+    paints = PaintLibrary.palette(u136);
+
+    for i, v in u187 do
+        local Color3_fromHex_ret = Color3.fromHex(paints[i]);
+        v[5] = Vector3.new(Color3_fromHex_ret.R, Color3_fromHex_ret.G, Color3_fromHex_ret.B) * 255;
+        v[6](Color3_fromHex_ret);
+
+        if not u169 then
+            local v675 = v[2];
+            v675.Position = UDim2_fromOffset(7, 12);
+            v675.Size = UDim2_fromOffset(38, 38);
+            TweenService:Create(v675, TweenInfo.new(0.29, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, (i - 1) * 0.019), {
+                Position = UDim2_fromOffset(0, 0),
+                Size = UDim2_fromOffset(52, 52)
+            }):Play();
+        end;
+    end;
+
+    u138 = nil;
+    u61.hintStep(-1);
+    u599("reset");
+    u137 = {};
+    rebuild(true);
+    refresh();
+    u182.Visible = u129 == 0;
+    u180.Text = u175 .. " / " .. u100;
+    local v676;
+
+    if u129 > 0 then
+        v676 = u130 < u131;
+    else
+        v676 = false;
+    end;
+
+    u181.Text = v676 and "Drag through the paint" or "";
+
+    if u61.hintStep then
+        u61.hintStep();
+    end;
+end;
+
+button(Frame12, "Undo", 0, 0, 81, 46, false, function() -- Line: 1324
+    -- upvalues: u139 (ref), u138 (ref), u61 (copy), u599 (copy), update (copy), transmit (copy), play (copy)
+    if #u139 > 0 then
+        u138 = nil;
+        u61.hintStep(-1);
+        u599("undo");
+        update();
+        transmit(0);
+        play(nil, 0.32);
+    end;
+end);
+button(Frame12, "Clear", 89, 0, 82, 46, false, function() -- Line: 1327
+    -- upvalues: u129 (ref), u138 (ref), u61 (copy), u599 (copy), u137 (ref), rebuild (copy), play (copy)
+    if u129 <= 0 then
+        return;
+    end;
+
+    u138 = nil;
+    u61.hintStep(-1);
+    u599("all");
+    u137 = {};
+    rebuild();
+    play(nil, 0.25);
+end);
+button(Frame12, "½  Toss half", 179, 0, 211, 46, false, function() -- Line: 1328
+    -- upvalues: u129 (ref), u181 (copy), u61 (copy), u599 (copy), u138 (ref), u598 (copy), u137 (ref), PaintLibrary (copy), update (copy), transmit (copy), u78 (ref), u76 (copy)
+    if u129 <= 0.25 then
+        u181.Text = "Add more paint to toss half";
+
+        return;
+    end;
+
+    u61.hintStep(0);
+    u599("all");
+    u138 = nil;
+    u598();
+
+    for i, v in u137 do
+        u137[i] = PaintLibrary.halfDrop(v);
+    end;
+
+    update();
+    transmit(10);
+    u78 = u78 % 4 + 1;
+    local u677 = u76[u78 + 0];
+    u677:Stop();
+    u677.TimePosition = 0;
+    u677.PlaybackSpeed = 1.65;
+    u677.Volume = 0.27;
+    u677:Play();
+    task.delay(0.068, function() -- Line: 103
+        -- upvalues: u677 (copy)
+        u677:Stop();
+    end);
+end);
+local u678 = {};
+local u679 = Color3_fromRGB(105, 65, 215);
+local u680 = Color3_fromRGB(13, 126, 91);
+local u681 = Color3_fromRGB(204, 47, 74);
+u678.engine = require(ReplicatedStorage:WaitForChild("RushChallenge"));
+u678.serial = 0;
+local u682 = label(u152, "", 235, 46, 310, 19, 13, Color3_fromRGB(155, 76, 6), true);
+u682.Visible = false;
+
+function u678.progress() -- Line: 1341
+    -- upvalues: u678 (copy), u682 (copy), TweenService (copy)
+    local perfect = u678.run.perfect;
+    u682.Text = "Solar Flare   " .. string.rep("★", (math.min(3, perfect))) .. string.rep("☆", (math.max(0, 3 - perfect))) .. "   " .. perfect .. " perfect";
+
+    if perfect > 0 then
+        u682.TextSize = 17;
+        TweenService:Create(u682, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            TextSize = 13
+        }):Play();
+    end;
+end;
+
+LocalPlayer:GetAttributeChangedSignal("RushBest"):Connect(function() -- Line: 1346
+    -- upvalues: LocalPlayer (copy), u169 (ref), u678 (copy), u682 (copy), celebrate (copy)
+    if LocalPlayer:GetAttribute("RushBest") == 3 and u169 then
+        u678.unlocked = true;
+        u682.Text = "★  Solar Flare unlocked!  ★";
+        celebrate(60);
+    end;
+end);
+local u683 = box(u152, 12, 68, 696, 5, Color3_fromRGB(237, 235, 244), 3, 12);
+u683.Visible = false;
+local u684 = box(u683, 0, 0, 696, 5, u679, 3, 13);
+local u685 = box(u152, 553, 12, 150, 44, Color3_fromRGB(241, 237, 255), 14, 12);
+u685.Visible = false;
+local u686 = label(u685, "", 0, 0, 150, 44, 21, u679, true);
+local u687 = label(u152, "", 235, 14, 310, 43, 17, u680, true);
+u687.Visible = false;
+local u688 = 0;
+local u689 = -1;
+
+local function pulse(p690, p691, p692) -- Line: 1363
+    -- upvalues: TweenService (copy)
+    p690.TextSize = p691 + p692;
+    TweenService:Create(p690, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+        TextSize = p691
+    }):Play();
+end;
+
+local function flash(p693, p694, u695) -- Line: 1367
+    -- upvalues: u688 (ref), u687 (copy), UDim2_fromOffset (copy), TweenService (copy), u3 (copy)
+    u688 = u688 + 1;
+    local u696 = u688;
+    u687.Text = p693;
+    u687.TextColor3 = p694;
+    u687.TextTransparency = 0;
+    u687.Position = UDim2_fromOffset(235, 24);
+    local v697 = {
+        TextTransparency = 0,
+        Position = UDim2_fromOffset(235, 12)
+    };
+    TweenService:Create(u687, TweenInfo.new(0.19, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v697):Play();
+    task.delay(1.25, function() -- Line: 1373
+        -- upvalues: u688 (ref), u696 (copy), u687 (ref), UDim2_fromOffset (ref), TweenService (ref), u695 (copy), u3 (ref)
+        if u688 ~= u696 then
+            return;
+        end;
+
+        local v698 = {
+            TextTransparency = 1,
+            Position = UDim2_fromOffset(235, 4)
+        };
+        TweenService:Create(u687, TweenInfo.new(0.18, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v698):Play();
+        task.delay(0.2, function() -- Line: 1376
+            -- upvalues: u688 (ref), u696 (ref), u687 (ref), u695 (ref), u3 (ref), UDim2_fromOffset (ref)
+            if u688 ~= u696 then
+                return;
+            end;
+
+            u687.Text = u695;
+            u687.TextColor3 = u3;
+            u687.Position = UDim2_fromOffset(235, 14);
+            u687.TextTransparency = 0;
+        end);
+    end);
+end;
+
+function u678.active(p699) -- Line: 1382
+    -- upvalues: u688 (ref), u689 (ref), u683 (copy), u685 (copy), u687 (copy), u682 (copy), u156 (copy), u188 (ref), u679 (copy), u684 (copy), UDim2_fromOffset (copy), u686 (copy), flash (copy)
+    u688 = u688 + 1;
+    u689 = -1;
+    u683.Visible = p699;
+    u685.Visible = p699;
+    u687.Visible = p699;
+    u682.Visible = p699;
+    u156.Visible = not p699;
+    u188.TextColor3 = u679;
+    u188.TextSize = 18;
+
+    if p699 then
+        u188.Text = "1:00";
+        u684.Size = UDim2_fromOffset(696, 5);
+        u684.BackgroundColor3 = u679;
+        u686.Text = "0 pts";
+        flash("GO!   Match 90% or more", u679, "90% to advance");
+    end;
+end;
+
+function u678.tick(p700) -- Line: 1394
+    -- upvalues: u684 (copy), u689 (ref), u681 (copy), Color3_fromRGB (copy), u679 (copy), u188 (ref), TweenService (copy)
+    local math_ceil_ret = math.ceil(p700);
+    u684.Size = UDim2.fromScale(p700 / 60, 1);
+
+    if math_ceil_ret == u689 then
+        return;
+    end;
+
+    u689 = math_ceil_ret;
+    local v701 = math_ceil_ret <= 10 and u681 or (math_ceil_ret <= 20 and Color3_fromRGB(190, 104, 10) or u679);
+    u188.TextColor3 = v701;
+    u188.Text = string.format("%d:%02d", math.floor(math_ceil_ret / 60), math_ceil_ret % 60);
+    TweenService:Create(u684, TweenInfo.new(0.16, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+        BackgroundColor3 = v701
+    }):Play();
+
+    if math_ceil_ret <= 10 and math_ceil_ret > 0 then
+        local v702 = u188;
+        v702.TextSize = 23;
+        TweenService:Create(v702, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+            TextSize = 18
+        }):Play();
+    end;
+end;
+
+function u678.next() -- Line: 1405
+    -- upvalues: u686 (copy), u171 (ref), u153 (copy), UDim2_fromOffset (copy), TweenService (copy), u151 (copy)
+    u686.Text = u171 .. " pts";
+    u153.Size = UDim2_fromOffset(42, 42);
+    u153.Position = UDim2_fromOffset(18, 16);
+    local v703 = {
+        Size = UDim2_fromOffset(52, 52),
+        Position = UDim2_fromOffset(13, 11)
+    };
+    TweenService:Create(u153, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v703):Play();
+    u151.Size = UDim2_fromOffset(78, 78);
+    u151.Position = UDim2_fromOffset(507, 137);
+    TweenService:Create(u151, TweenInfo.new(0.3, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Position = UDim2_fromOffset(500, 130),
+        Size = UDim2_fromOffset(92, 92)
+    }):Play();
+end;
+
+function u678.score(p704, p705, p706) -- Line: 1412
+    -- upvalues: flash (copy), u681 (copy), u173 (ref), u680 (copy), u686 (copy), TweenService (copy), u685 (copy), Color3_fromRGB (copy), box (copy), u152 (copy), UDim2_fromOffset (copy)
+    if not p705 then
+        flash(string.format("%.1f%%   •   Try for 90%%", p704), u681, "90% to advance");
+
+        return;
+    end;
+
+    local math_min_ret = math.min(u173 * 10, 50);
+    flash((p704 == 100 and "PERFECT!" or string.format("%.1f%%", p704)) .. "   +" .. p705 .. " pts", u680, "Next match   +" .. math_min_ret .. " bonus");
+    local v707 = u686;
+    v707.TextSize = 26;
+    TweenService:Create(v707, TweenInfo.new(0.32, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+        TextSize = 21
+    }):Play();
+    u685.BackgroundColor3 = Color3_fromRGB(204, 250, 222);
+    local v708 = {
+        BackgroundColor3 = Color3_fromRGB(241, 237, 255)
+    };
+    TweenService:Create(u685, TweenInfo.new(0.6, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v708):Play();
+
+    for i = 1, 10 do
+        local v709 = i * 3.141592653589793 / 5;
+        local v710 = box(u152, 37, 35, 7, 7, i % 2 == 0 and p706 and p706 or Color3_fromRGB(255, 191, 55), 4, 16);
+        v710:SetAttribute("Paint", true);
+        local v711 = {
+            BackgroundTransparency = 1,
+            Position = UDim2_fromOffset(math.cos(v709) * 44 + 37, math.sin(v709) * 36 + 35)
+        };
+        TweenService:Create(v710, TweenInfo.new(0.43, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v711):Play();
+        game.Debris:AddItem(v710, 0.5);
+        local _ = i;
+    end;
+end;
+
+local u712 = nil;
+local _, u735 = button(Frame12, "✓   Done!", 398, 0, 322, 46, true, function() -- Line: 1431
+    -- upvalues: u129 (ref), u133 (ref), u135 (ref), u130 (ref), u131 (ref), u181 (copy), u83 (copy), play (copy), u61 (copy), u138 (ref), Frame12 (copy), u137 (ref), u605 (ref), u169 (ref), u678 (copy), u170 (ref), u140 (ref), PaintLibrary (copy), table_clone_ret (copy), u132 (ref), u78 (ref), u76 (copy), PaintRecords (copy), u173 (ref), u171 (ref), u142 (ref), chime (copy), u712 (ref), u152 (copy), Frame13 (copy), Color3_fromRGB (copy), u100 (copy), u146 (copy), u175 (ref), u144 (ref), u147 (ref), u174 (ref), u145 (copy), u635 (copy), u636 (copy), u637 (copy), u638 (copy), u154 (copy), u155 (copy), u639 (copy), u2 (copy), UDim2_fromOffset (copy), TweenService (copy), u641 (copy), u134 (ref), RunService (copy), box (copy), u634 (copy), Vector2_new (copy), LocalPlayer (copy), label (copy), celebrate (copy)
+    if u129 == 0 or (u133 or u135) then
+        return;
+    end;
+
+    local v713;
+
+    if u129 > 0 then
+        v713 = u130 < u131;
+    else
+        v713 = false;
+    end;
+
+    if v713 then
+        u181.Text = "Stir it around!";
+
+        return;
+    end;
+
+    local Done = u83.Done;
+    local v714;
+
+    if Done and Done.IsReady then
+        Done.TimePosition = 0;
+        Done:Play();
+        v714 = true;
+    else
+        v714 = false;
+    end;
+
+    if not v714 then
+        play(nil, 0.32);
+    end;
+
+    if u61.token then
+        u133 = true;
+        u138 = nil;
+        Frame12.Visible = false;
+        local table_create_ret = table.create(9, 0);
+        table_create_ret[1] = u137[1] or 0;
+        table_create_ret[2] = u137[2] or 0;
+        table_create_ret[3] = u137[3] or 0;
+        table_create_ret[4] = u137[4] or 0;
+        table_create_ret[5] = u137[5] or 0;
+        table_create_ret[6] = u137[6] or 0;
+        table_create_ret[7] = u137[7] or 0;
+        table_create_ret[8] = u137[8] or 0;
+        table_create_ret[9] = u137[9] or 0;
+
+        if u61.token and (not u61.bot and #u605 > 0) then
+            u61.remote:FireServer("motion", u61.token, u605);
+        end;
+
+        u605 = {};
+        u61.remote:FireServer("lock", u61.token, table_create_ret);
+
+        return;
+    end;
+
+    if u169 then
+        if not u678.run or u170 <= os.clock() then
+            return;
+        end;
+
+        local v715 = PaintLibrary.grade(u140, table_clone_ret[u132][2]);
+
+        if v715 < 90 then
+            u678.score(v715);
+            u181.Text = "Score  " .. v715 .. "%\nTry again";
+            u78 = u78 % 4 + 1;
+            local v716 = u76[u78 + 4];
+            v716:Stop();
+            v716.TimePosition = 0;
+            v716.PlaybackSpeed = 0.65;
+            v716.Volume = 0.25;
+            v716:Play();
+
+            return;
+        end;
+
+        local run = u678.run;
+        local table_create_ret = table.create(9, 0);
+        table_create_ret[1] = u137[1] or 0;
+        table_create_ret[2] = u137[2] or 0;
+        table_create_ret[3] = u137[3] or 0;
+        table_create_ret[4] = u137[4] or 0;
+        table_create_ret[5] = u137[5] or 0;
+        table_create_ret[6] = u137[6] or 0;
+        table_create_ret[7] = u137[7] or 0;
+        table_create_ret[8] = u137[8] or 0;
+        table_create_ret[9] = u137[9] or 0;
+        PaintRecords:FireServer("rushScore", run.seed, {
+            round = run.round,
+            drops = table_create_ret
+        });
+
+        if v715 == 100 then
+            run.perfect = run.perfect + 1;
+            u678.progress();
+        end;
+
+        u678.engine.next(run);
+        local v717 = math.floor(v715) + math.min(5, u173) * 10;
+        u173 = u173 + 1;
+        u171 = u171 + v717;
+        u678.colors[u173] = u142;
+        u678.score(v715, v717, u142);
+        chime();
+        u712();
+        u181.Text = "Last score  " .. v715 .. "%";
+
+        return;
+    end;
+
+    u133 = true;
+    u138 = nil;
+    Frame12.Visible = false;
+    u152.Visible = false;
+    Frame13.Visible = true;
+    local v718 = Color3_fromRGB(math.round(u140.X), math.round(u140.Y), (math.round(u140.Z)));
+    local u719 = PaintLibrary.grade(u140, table_clone_ret[u132][2]);
+    local table_create_ret = table.create(9, 0);
+    table_create_ret[1] = u137[1] or 0;
+    table_create_ret[2] = u137[2] or 0;
+    table_create_ret[3] = u137[3] or 0;
+    table_create_ret[4] = u137[4] or 0;
+    table_create_ret[5] = u137[5] or 0;
+    table_create_ret[6] = u137[6] or 0;
+    table_create_ret[7] = u137[7] or 0;
+    table_create_ret[8] = u137[8] or 0;
+    table_create_ret[9] = u137[9] or 0;
+    PaintRecords:FireServer("score", u132, table_create_ret);
+
+    if u132 <= u100 and (u719 >= 95 and (u146[u132] or 0) < 95) then
+        u175 = u175 + 1;
+    end;
+
+    u144 = u144 + u719;
+    u147 = u147 + 1;
+    u174 = u719 >= 90 and u174 + 1 or 0;
+    u61.longest = math.max(u61.longest, u174);
+
+    if u132 == u61.dailyId() then
+        u61.dayScore = math.max(u61.dayScore or 0, u719);
+    end;
+
+    u61.winterPrior = u146[u132] or 0;
+
+    if not (PaintLibrary.winter[u132] and not PaintLibrary.winterOpen() or u146[u132] and u146[u132] >= u719) then
+        u146[u132] = u719;
+        u145[u132] = table.clone(u137);
+    end;
+
+    u635.BackgroundColor3 = v718;
+    u636.BackgroundColor3 = u142;
+    u637.Text = "Your mix   #" .. v718:ToHex():upper();
+    u638.Text = u154.Text .. "   " .. u155.Text;
+    u639.TextColor3 = u142:Lerp(u2, 0.62);
+    u639.Text = "0%";
+    u639.TextSize = 32;
+
+    for i, v in { u635, u636 } do
+        local v720 = i == 1 and 14 or 360;
+        v.Position = UDim2_fromOffset(v720 + 173, 49);
+        v.Size = UDim2_fromOffset(0, 1);
+        TweenService:Create(v, TweenInfo.new(0.33, Enum.EasingStyle.Quart, Enum.EasingDirection.Out, 0, false, 0.055 * i), {
+            Position = UDim2_fromOffset(v720, 12),
+            Size = UDim2_fromOffset(346, 75)
+        }):Play();
+    end;
+
+    for _, v in { u637, u638, u641 } do
+        v.TextTransparency = 1;
+        TweenService:Create(v, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out, 0, false, 0.24), {
+            TextTransparency = 0
+        }):Play();
+    end;
+
+    local u721 = u134;
+    task.spawn(function() -- Line: 1490
+        -- upvalues: RunService (ref), u721 (copy), u134 (ref), u719 (copy), u639 (ref), TweenService (ref), Color3_fromRGB (ref), box (ref), u634 (ref), u142 (ref), u2 (ref), Vector2_new (ref), UDim2_fromOffset (ref), LocalPlayer (ref), label (ref), Frame13 (ref), celebrate (ref), chime (ref)
+        local os_clock_ret = os.clock();
+
+        while true do
+            RunService.RenderStepped:Wait();
+
+            if u721 ~= u134 then
+                break;
+            end;
+
+            local v722 = (os.clock() - os_clock_ret) / 0.92;
+            local math_min_ret = math.min(1, v722);
+            local v723 = u719 * (1 - (1 - math_min_ret) ^ 3);
+            local string_format = string.format;
+
+            if u719 == 100 then
+                v723 = math.min(99.9, v723) or v723;
+            end;
+
+            u639.Text = string_format("%.1f%%", v723);
+
+            if math_min_ret >= 1 then
+                u639.Text = u719 == 100 and "PERFECT   100%" or "MATCH   " .. u719 .. "%";
+                u639.TextSize = u719 == 100 and 42 or 37;
+                TweenService:Create(u639, TweenInfo.new(0.38, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+                    TextSize = 32
+                }):Play();
+
+                if u719 == 100 then
+                    local v724 = Color3_fromRGB(255, 191, 42);
+                    local v725 = box(u634, 0, 0, 720, 177, Color3_fromRGB(255, 222, 102), 15, 17);
+                    v725.BackgroundTransparency = 0.63;
+                    TweenService:Create(v725, TweenInfo.new(0.48, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                        BackgroundTransparency = 1
+                    }):Play();
+                    local UIStroke4 = Instance.new("UIStroke");
+
+                    for i, v in {
+                        Thickness = 3,
+                        Color = v724
+                    } do
+                        UIStroke4[i] = v;
+                    end;
+
+                    UIStroke4.Parent = v725;
+                    TweenService:Create(UIStroke4, TweenInfo.new(1.08, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                        Transparency = 1,
+                        Thickness = 1
+                    }):Play();
+                    u639.TextColor3 = Color3_fromRGB(183, 99, 0);
+                    local v726 = {
+                        TextColor3 = u142:Lerp(u2, 0.62)
+                    };
+                    TweenService:Create(u639, TweenInfo.new(0.94, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), v726):Play();
+
+                    for _, v in { -1, 1 } do
+                        local v727 = v;
+
+                        for i = 1, 3 do
+                            local v728 = 360 + v727 * (i * 23 + 153);
+                            local v729 = ({ 120, 143, 114 })[i];
+                            local v730 = box(v725, v728, 132, 0, 0, v724, 0, 21);
+                            v730.AnchorPoint = Vector2_new(0.5, 0.5);
+                            v730.Rotation = 45;
+                            local v731 = (i - 1) * 0.065;
+                            local v732 = ({ 16, 11, 7 })[i];
+                            TweenService:Create(v730, TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, v731), {
+                                Rotation = 135,
+                                Size = UDim2_fromOffset(v732, v732),
+                                Position = UDim2_fromOffset(v728, v729)
+                            }):Play();
+                            TweenService:Create(v730, TweenInfo.new(0.44, Enum.EasingStyle.Quad, Enum.EasingDirection.In, 0, false, v731 + 0.46), {
+                                BackgroundTransparency = 1
+                            }):Play();
+                            local _ = i;
+                        end;
+                    end;
+
+                    game.Debris:AddItem(v725, 1.15);
+
+                    if LocalPlayer:GetAttribute("Pass2132310081") then
+                        local v733 = label(Frame13, "★  VIP PERFECT  ★", 180, 176, 360, 54, 30, Color3_fromRGB(255, 206, 49), true);
+                        v733.Font = Enum.Font.FredokaOne;
+                        v733.ZIndex = 34;
+                        local v734 = {
+                            Thickness = 2,
+                            Color = Color3_fromRGB(101, 58, 8)
+                        };
+                        local UIStroke5 = Instance.new("UIStroke");
+
+                        for i, v in v734 do
+                            UIStroke5[i] = v;
+                        end;
+
+                        UIStroke5.Parent = v733;
+                        local UIScale4 = Instance.new("UIScale");
+
+                        for i, v in {
+                            Scale = 0.2
+                        } do
+                            UIScale4[i] = v;
+                        end;
+
+                        UIScale4.Parent = v733;
+                        v733.AnchorPoint = Vector2_new(0.5, 0.5);
+                        v733.Position = UDim2_fromOffset(360, 209);
+                        TweenService:Create(UIScale4, TweenInfo.new(0.38, Enum.EasingStyle.Back), {
+                            Scale = 1
+                        }):Play();
+                        game.Debris:AddItem(v733, 1.35);
+                    end;
+
+                    celebrate(56);
+                    task.delay(0.28, function() -- Line: 1534
+                        -- upvalues: u721 (ref), u134 (ref), Frame13 (ref), celebrate (ref)
+                        if u721 == u134 and Frame13.Visible then
+                            celebrate(38);
+                        end;
+                    end);
+                elseif u719 >= 90 then
+                    celebrate(28);
+                end;
+
+                chime();
+
+                return;
+            end;
+        end;
+    end);
+    u641.Text = string.format("Average   %.1f%%     •     %d %s", u144 / u147, u147, u147 == 1 and "mix" or "mixes") .. (u174 >= 2 and "     •     " .. u174 .. " in a row at 90%+" or "");
+    u641.Visible = not PaintLibrary.winter[u132];
+    u61.winter.result(u132, u719, u61.winterPrior);
+    u634.Position = UDim2_fromOffset(0, -18);
+    TweenService:Create(u634, TweenInfo.new(0.36, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Position = UDim2_fromOffset(0, 0)
+    }):Play();
+end);
+button(Frame13, "Retry", 0, 674, 346, 46, false, function() -- Line: 1544
+    -- upvalues: start (copy), u132 (ref)
+    start(u132);
+end);
+local u736 = 0;
+
+local function filtered() -- Line: 1546
+    -- upvalues: u100 (copy), u736 (ref), table_clone_ret (copy)
+    local v737 = {};
+
+    for i = 1, u100 do
+        local v738;
+
+        if u736 == 0 or table_clone_ret[i][3] == u736 then
+            table.insert(v737, i);
+            v738 = i;
+        else
+            v738 = i;
+        end;
+    end;
+
+    return v737;
+end;
+
+button(Frame13, "Next   ▶", 356, 674, 364, 46, true, require(script.RoundMotion)(ScreenGui, AudioDeviceOutput, v127, Frame13, u153, u154, u155, function() -- Line: 1551
+    -- upvalues: PaintLibrary (copy), u132 (ref), start (copy), u61 (copy), filtered (copy), u143 (ref)
+    if PaintLibrary.winter[u132] and PaintLibrary.winterOpen() then
+        start(u61.winter.nextId(u132));
+
+        return;
+    end;
+
+    local v739 = filtered();
+    start(v739[((table.find(v739, u132) or 0) + (u143 and (math.random(1, #v739 - 1) or 1) or 1) - 1) % #v739 + 1]);
+end, function(p740) -- Line: 1558
+    -- upvalues: u135 (ref)
+    u135 = p740;
+end, play));
+local u741 = box(Frame4, 0, 0, 720, 780, u1, nil, 35);
+u741.Visible = false;
+u741.Active = true;
+local v742 = card(u741, 0, 32, 720, 725, 36);
+local u743 = label(v742, "", 24, 12, 563, 49, 22, u2, true, true);
+
+local function close() -- Line: 1563
+    -- upvalues: u741 (copy), u135 (ref), u177 (copy)
+    u741.Visible = false;
+    u135 = false;
+    u177.Visible = true;
+end;
+
+button(v742, "Close", 595, 16, 104, 38, false, close);
+local u744 = box(v742, 0, 66, 720, 645, u1, nil, 39);
+local u745 = box(v742, 0, 66, 720, 645, u1, nil, 39);
+local u746 = {};
+local u747 = "pick";
+local u748 = 1;
+
+for i = 1, 10 do
+    local v749;
+
+    if i % 2 == 1 then
+        v749 = Color3_fromRGB(246, 246, 249) or u1;
+    else
+        v749 = u1;
+    end;
+
+    local v750 = box(u745, 22, 54 + (i - 1) * 55, 676, 49, v749, 10, 40);
+    u746[i] = { label(v750, "", 12, 0, 420, 49, 18, u2, true, true), (label(v750, "", 470, 0, 190, 49, 17, u3, true)) };
+    local _ = i;
+end;
+
+local u751 = {};
+local u752 = {};
+
+local function fill(p753) -- Line: 1577
+    -- upvalues: u752 (copy), u747 (ref), u743 (copy), u746 (copy), box (copy), Color3_fromRGB (copy), label (copy), UDim2_fromOffset (copy), u2 (copy), u100 (copy)
+    local v754 = p753 == "duelboard";
+    local v755 = u752[p753] and (u752[p753][1] or {}) or {};
+    local v756 = u752[p753] and u752[p753][2];
+
+    if u747 == "board" then
+        u743.Text = (u752[p753] and (v756 and "Global   /   " or "This server   /   ") or "") .. (v754 and "Duels won" or "Perfect matches");
+    end;
+
+    for i, v in u746 do
+        local v757 = v755[i];
+        local VIPBadge = v[1].Parent:FindFirstChild("VIPBadge");
+
+        if not VIPBadge then
+            VIPBadge = box(v[1].Parent, 12, 10, 53, 29, Color3_fromRGB(255, 209, 59), 8, 42);
+            VIPBadge.Name = "VIPBadge";
+            label(VIPBadge, "VIP", 0, 0, 53, 29, 16, Color3_fromRGB(90, 52, 4), true);
+        end;
+
+        VIPBadge.Visible = v757 and v757[3] == true and true or false;
+        v[1].Position = UDim2_fromOffset(VIPBadge.Visible and 76 or 12, 0);
+        v[1].TextColor3 = VIPBadge.Visible and Color3_fromRGB(184, 115, 0) or u2;
+        v[1].Text = v757 and i .. "     " .. v757[1] or (i == 1 and (v754 and u752[p753]) and "Nobody has won a duel yet. Be the first!" or "");
+        v[2].Text = v757 and (v754 and v757[2] .. (v757[2] == 1 and " win" or " wins") or (v757[2] .. " / " .. u100 or "")) or "";
+    end;
+end;
+
+local function pick(p758) -- Line: 1595
+    -- upvalues: u61 (copy), u751 (copy), fill (copy), PaintRecords (copy)
+    u61.rankTab = p758;
+
+    for i, v in u751 do
+        local v759 = i;
+
+        for i2, v2 in v do
+            v2.Visible = i2 <= 2 == (v759 == p758);
+        end;
+    end;
+
+    local v760 = p758 == 2 and "duelboard" or "board";
+    fill(v760);
+    PaintRecords:FireServer(v760);
+end;
+
+for i, v in { "Perfect colors", "Duels won" } do
+    local v761 = 22 + (i - 1) * 342;
+    local v762, _, v763 = button(u745, v, v761, 1, 334, 40, true, function() -- Line: 1603
+        -- upvalues: pick (copy), i (copy)
+        pick(i);
+    end);
+    local v764, _, v765 = button(u745, v, v761, 1, 334, 40, false, function() -- Line: 1604
+        -- upvalues: pick (copy), i (copy)
+        pick(i);
+    end);
+    u751[i] = {
+        v762,
+        v763,
+        v764,
+        v765
+    };
+end;
+
+function u61.openRank() -- Line: 1607
+    -- upvalues: pick (copy), u61 (copy)
+    pick(u61.rankTab or 1);
+end;
+
+function u61.gotRank(p766, p767, p768) -- Line: 1608
+    -- upvalues: u752 (copy), u61 (copy), fill (copy)
+    u752[p766] = { p767, p768 };
+
+    if (u61.rankTab == 2 and "duelboard" or "board") == p766 then
+        fill(p766);
+    end;
+end;
+
+local u769 = {};
+local u770 = nil;
+
+for i = 1, 15 do
+    local v771 = box(u744, 20 + (i - 1) % 3 * 230, 62 + math.floor((i - 1) / 3) * 102, 218, 94, u1, 11, 40, true);
+    v771:SetAttribute("Paint", true);
+    local v772 = box(v771, 0, 55, 218, 39, Color3_fromRGB(247, 247, 249), 7, 41);
+    u769[i] = { v771, label(v772, "", 8, 0, 141, 39, 14, u2, true, true), (label(v772, "", 142, 0, 74, 39, 13, u3, true)) };
+    v771.Activated:Connect(function() -- Line: 1620
+        -- upvalues: u769 (copy), i (copy), u741 (copy), u135 (ref), u177 (copy), start (copy)
+        local v773 = u769[i][4];
+
+        if v773 then
+            u741.Visible = false;
+            u135 = false;
+            u177.Visible = true;
+            start(v773);
+        end;
+    end);
+    local _ = i;
+end;
+
+local u774 = box(v742, 0, 66, 720, 645, u1, nil, 44);
+u774.Visible = false;
+local v775 = box(u774, 24, 4, 672, 178, Color3_fromRGB(245, 243, 250), 18, 45);
+local u776 = box(v775, 21, 21, 136, 136, u1, 16, 46);
+u776:SetAttribute("Paint", true);
+make("UIStroke", u776, {
+    Thickness = 1,
+    Transparency = 0.86,
+    Color = u2
+});
+label(v775, "TODAY\'S COLOR", 181, 16, 380, 24, 14, u3, true, true);
+local u777 = label(v775, "", 181, 39, 475, 36, 26, u2, true, true);
+local u778 = label(v775, "", 181, 77, 475, 28, 16, u3, false, true);
+label(u774, "Solo this session", 25, 210, 660, 32, 21, u2, true, true);
+local u779 = {};
+
+for i, v in { "Average match", "90%+ streak", "Best streak" } do
+    local v780 = box(u774, 24 + (i - 1) * 228, 255, 216, 100, Color3_fromRGB(247, 247, 249), 12, 45);
+    u779[i] = label(v780, "", 0, 10, 216, 46, 29, u2, true);
+    label(v780, v, 0, 56, 216, 28, 16, u3, false);
+end;
+
+local u781 = label(u774, "", 25, 388, 670, 34, 21, u2, true, true);
+local u782 = {};
+
+for i, v in { 1, 5, 10, 25, 50, 100, 240 } do
+    local v783 = box(u774, 24 + (i - 1) * 97, 440, 90, 54, u1, 14, 45);
+    u782[i] = { v783, label(v783, tostring(v), 0, 0, 90, 54, 19, u2, true), v };
+end;
+
+label(u774, "Earn a gold stamp for each milestone of distinct 100% matches.", 25, 503, 670, 35, 16, u3, false, true);
+
+local function u788() -- Line: 1648
+    -- upvalues: u744 (copy), u774 (copy), u743 (copy), u61 (copy), u776 (copy), table_clone_ret (copy), u777 (copy), u778 (copy), u779 (copy), u147 (ref), u144 (ref), u174 (ref), u100 (copy), u146 (copy), u781 (copy), u782 (copy), Color3_fromRGB (copy), u2 (copy), u3 (copy)
+    u744.Visible = false;
+    u774.Visible = true;
+    u743.Text = "Daily mix";
+    local v784 = u61.dailyId();
+    u776.BackgroundColor3 = Color3.fromHex(table_clone_ret[v784][2]);
+    u777.Text = table_clone_ret[v784][1];
+    u778.Text = (u61.dayScore and "Session best  " .. u61.dayScore .. "%   ·   " or "") .. "New shade at midnight UTC";
+    u779[1].Text = u147 > 0 and string.format("%.1f%%", u144 / u147) or "—";
+    u779[2].Text = tostring(u174);
+    u779[3].Text = tostring(u61.longest);
+    local v785 = 0;
+
+    for i = 1, u100 do
+        local v786;
+
+        if u146[i] == 100 then
+            v785 = v785 + 1;
+            v786 = i;
+        else
+            v786 = i;
+        end;
+    end;
+
+    u781.Text = "Perfect colors   " .. v785 .. " / " .. u100;
+
+    for _, v in u782 do
+        local v787 = v[3] <= v785;
+        v[1].BackgroundColor3 = v787 and Color3_fromRGB(255, 215, 100) or Color3_fromRGB(246, 245, 249);
+        v[2].TextColor3 = v787 and u2 or u3;
+    end;
+end;
+
+u61.dailyButton = button(u744, "Daily mix", 266, 4, 192, 42, true, u788);
+local u789 = nil;
+local _, v791 = button(v775, "Mix today’s color", 181, 115, 255, 43, true, function() -- Line: 1669
+    -- upvalues: u133 (ref), u129 (ref), u789 (ref), u61 (copy), u741 (copy), u135 (ref), u177 (copy), start (copy)
+    if not (u133 or (u129 <= 0 or u789.Text == "Replace current mix?")) then
+        u789.Text = "Replace current mix?";
+
+        return;
+    end;
+
+    local v790 = u61.dailyId();
+    u741.Visible = false;
+    u135 = false;
+    u177.Visible = true;
+    start(v790);
+end);
+u789 = v791;
+button(u774, "Back to swatches", 24, 573, 672, 48, false, function() -- Line: 1674
+    -- upvalues: u774 (copy), u744 (copy), u770 (ref)
+    u774.Visible = false;
+    u744.Visible = true;
+    u770();
+end);
+u61.dailyPanel = u774;
+
+function u61.updateDaily() -- Line: 1678
+    -- upvalues: u789 (ref), u774 (copy), u788 (copy)
+    u789.Text = "Mix today’s color";
+
+    if u774.Visible then
+        u788();
+    end;
+end;
+
+local _, u792 = button(u744, "All colors", 18, 4, 236, 42, false, function() -- Line: 1683
+    -- upvalues: u736 (ref), PaintLibrary (copy), u748 (ref), u770 (ref)
+    u736 = (u736 + 1) % (#PaintLibrary.groups + 1);
+    u748 = 1;
+    u770();
+end);
+local _, u793 = button(u744, "Shuffle", 470, 4, 220, 42, false, function() -- Line: 1684
+    -- upvalues: u143 (ref), u770 (ref)
+    u143 = not u143;
+    u770();
+end);
+local u794 = label(u744, "", 220, 579, 280, 46, 16, u3, true);
+button(u744, "Previous", 20, 578, 180, 44, false, function() -- Line: 1686
+    -- upvalues: u748 (ref), u770 (ref)
+    u748 = u748 - 1;
+    u770();
+end);
+button(u744, "Next", 520, 578, 180, 44, true, function() -- Line: 1687
+    -- upvalues: u748 (ref), u770 (ref)
+    u748 = u748 + 1;
+    u770();
+end);
+
+u770 = function() -- Line: 1688
+    -- upvalues: u747 (ref), filtered (copy), u748 (ref), u61 (copy), u743 (copy), u148 (ref), u794 (copy), u792 (copy), PaintLibrary (copy), u736 (ref), u793 (copy), u143 (ref), u769 (copy), table_clone_ret (copy), u146 (copy)
+    if u747 == "board" then
+        return;
+    end;
+
+    local v795 = filtered();
+    local math_ceil_ret = math.ceil(#v795 / 15);
+    u748 = (u748 - 1) % math_ceil_ret + 1;
+
+    if u61.dailyPanel.Visible then
+        u61.updateDaily();
+
+        return;
+    end;
+
+    u743.Text = u747 == "pick" and "Pick a color" or "Swatch Book   ·   " .. u148;
+    u794.Text = u748 .. "   /   " .. math_ceil_ret;
+    u792.Text = (PaintLibrary.groups[u736] or "All colors") .. "   ›";
+    u793.Text = u143 and "Shuffle   ON" or "Shuffle   OFF";
+
+    for i, v in u769 do
+        local v796 = v795[(u748 - 1) * 15 + i];
+        v[4] = v796;
+        v[1].Visible = v796 ~= nil;
+
+        if v796 then
+            local v797 = table_clone_ret[v796];
+            v[1].BackgroundColor3 = Color3.fromHex(v797[2]);
+            v[2].Text = v797[1];
+            v[3].Text = u747 == "pick" and "#" .. v797[2] or (u146[v796] and u146[v796] .. "%" or "—");
+        end;
+    end;
+end;
+
+local v800, v801 = require(script:WaitForChild("MixerGallery"))(Frame4, u177, u158, u157, raster, box, label, button, make, u146, function() -- Line: 1709
+    -- upvalues: u135 (ref), u169 (ref), u61 (copy), u138 (ref), u177 (copy)
+    if u135 or (u169 or (u61.token or u61.busy)) then
+        return false;
+    end;
+
+    u138 = nil;
+    u135 = true;
+    u177.Visible = false;
+
+    return true;
+end, close, PaintRecords, {
+    read = function() -- Line: 1714, Name: read
+        -- upvalues: u169 (ref), u133 (ref), u61 (copy), u132 (ref), u100 (copy), u137 (ref), u140 (ref), u142 (ref), paints (ref), u129 (ref)
+        return not (u169 or (u133 or (u61.token or u100 < u132))) and {
+            id = u132,
+            amounts = table.clone(u137),
+            mix = u140,
+            target = u142,
+            paints = paints,
+            total = u129,
+            next = u61.second and "A" or "B"
+        } or nil;
+    end,
+
+    swap = function() -- Line: 1718, Name: swap
+        -- upvalues: u169 (ref), u133 (ref), u61 (copy), u137 (ref), u599 (copy), rebuild (copy)
+        if u169 or (u133 or u61.token) then
+            return;
+        end;
+
+        local v798 = u61.spare or {};
+        u61.spare = table.clone(u137);
+        u61.second = not u61.second;
+        u61.hintStep(-1);
+        u599("reset");
+        u137 = v798;
+        rebuild(true);
+    end,
+
+    start = function(p799) -- Line: 1724, Name: start
+        -- upvalues: u736 (ref), start (copy)
+        u736 = 0;
+        start(p799);
+    end
+});
+u61.thumbnail = v800;
+u61.wear = v801;
+u61.winter = require(script:WaitForChild("WinterBook"))(Frame4, u177, v178, box, label, make, shade, u146, PaintLibrary, function() -- Line: 1726
+    -- upvalues: u135 (ref), u169 (ref), u61 (copy), u138 (ref), u177 (copy)
+    if u135 or (u169 or (u61.token or u61.busy)) then
+        return false;
+    end;
+
+    u138 = nil;
+    u135 = true;
+    u177.Visible = false;
+
+    return true;
+end, close, start, u61.thumbnail, u61.wear, button, image, renderPigment, v640, play);
+
+local function browse(p802) -- Line: 1730
+    -- upvalues: u169 (ref), u135 (ref), u61 (copy), u177 (copy), u747 (ref), u138 (ref), u741 (copy), u744 (copy), u745 (copy), u770 (ref)
+    if u169 or u135 then
+        return;
+    end;
+
+    u61.dailyPanel.Visible = false;
+    u61.updateDaily();
+    u177.Visible = false;
+    u747 = p802;
+    u135 = true;
+    u138 = nil;
+    u741.Visible = true;
+    u744.Visible = p802 ~= "board";
+    u745.Visible = not u744.Visible;
+
+    if u744.Visible then
+        u770();
+
+        return;
+    end;
+
+    u61.openRank();
+end;
+
+PaintRecords.OnClientEvent:Connect(function(p803, p804, p805, p806) -- Line: 1739
+    -- upvalues: u678 (copy), u148 (ref), u175 (ref), u146 (copy), u61 (copy), u100 (copy), u180 (copy), u169 (ref), refresh (copy), u135 (ref), u770 (ref)
+    if p803 ~= "rushReady" and p803 ~= "rushBusy" then
+        if p803 == "book" then
+            u148 = p805;
+            u175 = 0;
+
+            for i, v in p804 do
+                local v807 = tonumber(i);
+                u146[v807] = math.max(u146[v807] or 0, v);
+            end;
+
+            if u61.winter then
+                u61.winter.sync();
+            end;
+
+            for i, v in u146 do
+                if i <= u100 and v >= 95 then
+                    u175 = u175 + 1;
+                end;
+            end;
+
+            u180.Text = u175 .. " / " .. u100;
+
+            if not u169 then
+                refresh();
+            end;
+
+            if u135 then
+                u770();
+
+                return;
+            end;
+        else
+            u61.gotRank(p803, p804, p805);
+        end;
+
+        return;
+    end;
+
+    u678.endsAt = p806;
+    u678.ready(p803, p804, p805);
+end);
+PaintRecords:FireServer("book");
+button(u177, "Colors", 386, 3, 74, 34, false, function() -- Line: 1754
+    -- upvalues: u169 (ref), u135 (ref), u61 (copy), u177 (copy), u747 (ref), u138 (ref), u741 (copy), u744 (copy), u745 (copy), u770 (ref)
+    if not u169 then
+        if u135 then
+            return;
+        end;
+
+        u61.dailyPanel.Visible = false;
+        u61.updateDaily();
+        u177.Visible = false;
+        u747 = "pick";
+        u135 = true;
+        u138 = nil;
+        u741.Visible = true;
+        u744.Visible = true;
+        u745.Visible = not u744.Visible;
+
+        if u744.Visible then
+            u770();
+
+            return;
+        end;
+
+        u61.openRank();
+    end;
+end);
+button(u177, "Swatches", 466, 3, 92, 34, false, function() -- Line: 1755
+    -- upvalues: u169 (ref), u135 (ref), u61 (copy), u177 (copy), u747 (ref), u138 (ref), u741 (copy), u744 (copy), u745 (copy), u770 (ref)
+    if not u169 then
+        if u135 then
+            return;
+        end;
+
+        u61.dailyPanel.Visible = false;
+        u61.updateDaily();
+        u177.Visible = false;
+        u747 = "book";
+        u135 = true;
+        u138 = nil;
+        u741.Visible = true;
+        u744.Visible = true;
+        u745.Visible = not u744.Visible;
+
+        if u744.Visible then
+            u770();
+
+            return;
+        end;
+
+        u61.openRank();
+    end;
+end);
+button(u177, "Ranks", 646, 3, 68, 34, false, function() -- Line: 1756
+    -- upvalues: u169 (ref), u135 (ref), u61 (copy), u177 (copy), u747 (ref), u138 (ref), u741 (copy), u744 (copy), u745 (copy), u770 (ref)
+    if not u169 then
+        if u135 then
+            return;
+        end;
+
+        u61.dailyPanel.Visible = false;
+        u61.updateDaily();
+        u177.Visible = false;
+        u747 = "board";
+        u135 = true;
+        u138 = nil;
+        u741.Visible = true;
+        u744.Visible = false;
+        u745.Visible = not u744.Visible;
+
+        if u744.Visible then
+            u770();
+
+            return;
+        end;
+
+        u61.openRank();
+    end;
+end);
+u188 = label(u177, "", 150, 0, 102, 43, 15, u168, true);
+local u808 = 1;
+
+local function exitRush() -- Line: 1759
+    -- upvalues: PaintRecords (copy), u678 (copy), u169 (ref), u189 (ref), u735 (copy), u188 (ref), start (copy), u808 (ref)
+    PaintRecords:FireServer("rushEnd");
+    local v809 = u678;
+    v809.serial = v809.serial + 1;
+    u678.run = nil;
+    u169 = false;
+    u678.active(false);
+    u189.Text = "60s Rush";
+    u735.Text = "✓   Done!";
+    u188.Text = "";
+    start(u808);
+end;
+
+u712 = function() -- Line: 1768
+    -- upvalues: u678 (copy), table_clone_ret (copy), u100 (copy), u173 (ref), start (copy)
+    table_clone_ret[u100 + 1] = { "Rush  " .. u173 + 1, u678.run.shade, u678.run.id };
+    start(u100 + 1);
+    u678.next();
+end;
+
+local function begin() -- Line: 1774
+    -- upvalues: u169 (ref), u808 (ref), u132 (ref), u678 (copy), u170 (ref), u173 (ref), u171 (ref), u189 (ref), u188 (ref), u138 (ref), u133 (ref), Frame12 (copy), PaintRecords (copy), u735 (copy), start (copy), u181 (copy)
+    if not u169 then
+        u808 = u132;
+    end;
+
+    local v810 = u678;
+    v810.serial = v810.serial + 1;
+    u678.run = nil;
+    u678.unlocked = false;
+    local serial = u678.serial;
+    u170 = (1 / 0);
+    u169 = true;
+    u173 = 0;
+    u171 = 0;
+    u189.Text = "End rush";
+    u188.Text = "…";
+    u138 = nil;
+    u133 = true;
+    Frame12.Visible = false;
+    PaintRecords:FireServer("rushStart", serial);
+    task.delay(6, function() -- Line: 1783
+        -- upvalues: u169 (ref), serial (copy), u678 (ref), PaintRecords (ref), u189 (ref), u735 (ref), u188 (ref), start (ref), u808 (ref), u181 (ref)
+        if u169 and (serial == u678.serial and not u678.run) then
+            PaintRecords:FireServer("rushEnd");
+            local v811 = u678;
+            v811.serial = v811.serial + 1;
+            u678.run = nil;
+            u169 = false;
+            u678.active(false);
+            u189.Text = "60s Rush";
+            u735.Text = "✓   Done!";
+            u188.Text = "";
+            start(u808);
+            u181.Text = "Try Rush again";
+        end;
+    end);
+end;
+
+function u678.ready(p812, p813, p814) -- Line: 1787
+    -- upvalues: u169 (ref), u678 (copy), PaintRecords (copy), u189 (ref), u735 (copy), u188 (ref), start (copy), u808 (ref), u712 (ref), u170 (ref)
+    if not (u169 and (p813 == u678.serial and not u678.run)) then
+        return;
+    end;
+
+    if p812 == "rushBusy" then
+        PaintRecords:FireServer("rushEnd");
+        local v815 = u678;
+        v815.serial = v815.serial + 1;
+        u678.run = nil;
+        u169 = false;
+        u678.active(false);
+        u189.Text = "60s Rush";
+        u735.Text = "✓   Done!";
+        u188.Text = "";
+        start(u808);
+
+        return;
+    end;
+
+    u678.run = u678.engine.new(p814, os.clock());
+    u678.progress();
+    u678.colors = {};
+    u678.active(true);
+    u189.Text = "End rush";
+    u735.Text = "✓   Done!";
+    u712();
+    local os_clock_ret = os.clock();
+    local v816 = u678.endsAt - workspace:GetServerTimeNow();
+    u170 = os_clock_ret + math.max(0, v816);
+end;
+
+local _, v818 = button(u177, "60s Rush", 257, 3, 121, 34, true, function() -- Line: 1799, Name: toggle
+    -- upvalues: u135 (ref), u169 (ref), PaintRecords (copy), u678 (copy), u189 (ref), u735 (copy), u188 (ref), start (copy), u808 (ref), begin (copy)
+    if u135 then
+        return;
+    end;
+
+    if not u169 then
+        begin();
+
+        return;
+    end;
+
+    PaintRecords:FireServer("rushEnd");
+    local v817 = u678;
+    v817.serial = v817.serial + 1;
+    u678.run = nil;
+    u169 = false;
+    u678.active(false);
+    u189.Text = "60s Rush";
+    u735.Text = "✓   Done!";
+    u188.Text = "";
+    start(u808);
+end);
+u189 = v818;
+local u819 = box(Frame4, 0, 0, 720, 780, u2, 18, 45);
+u819.BackgroundTransparency = 0.45;
+u819.Visible = false;
+u819.Active = true;
+local u820 = card(u819, 90, 201, 540, 378, 46);
+local u821 = Color3_fromRGB(105, 65, 215);
+local u822 = label(box(u820, 160, 25, 220, 36, Color3_fromRGB(241, 237, 255), 18, 48), "TIME\'S UP", 0, 0, 220, 36, 16, u821, true);
+local u823 = label(u820, "", 0, 70, 540, 79, 56, u2, true);
+u823.Font = Enum.Font.FredokaOne;
+local u824 = label(u820, "", 10, 150, 520, 36, 18, u3, true);
+local u825 = box(u820, 20, 202, 500, 40, u1, nil, 48);
+local u826 = label(u820, "", 10, 244, 520, 30, 15, u3, false);
+button(u820, "Back to solo", 27, 294, 231, 55, false, function() -- Line: 1817
+    -- upvalues: u819 (copy), u135 (ref), PaintRecords (copy), u678 (copy), u169 (ref), u189 (ref), u735 (copy), u188 (ref), start (copy), u808 (ref)
+    u819.Visible = false;
+    u135 = false;
+    PaintRecords:FireServer("rushEnd");
+    local v827 = u678;
+    v827.serial = v827.serial + 1;
+    u678.run = nil;
+    u169 = false;
+    u678.active(false);
+    u189.Text = "60s Rush";
+    u735.Text = "✓   Done!";
+    u188.Text = "";
+    start(u808);
+end);
+button(u820, "Play again", 280, 294, 232, 55, true, function() -- Line: 1818
+    -- upvalues: u819 (copy), u135 (ref), begin (copy)
+    u819.Visible = false;
+    u135 = false;
+    begin();
+end);
+local u828 = 0;
+
+function u678.finish() -- Line: 1820
+    -- upvalues: u828 (ref), u171 (ref), u172 (ref), u822 (copy), u824 (copy), u173 (ref), u678 (copy), u823 (copy), u2 (copy), u819 (copy), TweenService (copy), u820 (copy), UDim2_fromOffset (copy), u825 (copy), u826 (copy), box (copy), Vector2_new (copy), RunService (copy), u821 (copy)
+    u828 = u828 + 1;
+    local u829 = u828;
+    local u830 = u171;
+    local u831 = u172 < u171;
+    u172 = math.max(u172, u171);
+    u822.Text = u831 and "NEW SESSION BEST" or "TIME\'S UP";
+    u824.Text = u173 .. (u173 == 1 and " match" or " matches") .. "    •    Session best   " .. u172;
+    u824.Text = u173 .. " matched    •    " .. u678.run.perfect .. " perfect    •    Best  " .. u172;
+
+    if u678.unlocked then
+        u822.Text = "Solar Flare unlocked!";
+    end;
+
+    u823.Text = "0 points";
+    u823.TextColor3 = u2;
+    u823.TextSize = 56;
+    u819.Visible = true;
+    u819.BackgroundTransparency = 1;
+    TweenService:Create(u819, TweenInfo.new(0.22, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+        BackgroundTransparency = 0.45
+    }):Play();
+    u820.Position = UDim2_fromOffset(90, 238);
+    TweenService:Create(u820, TweenInfo.new(0.38, Enum.EasingStyle.Back, Enum.EasingDirection.Out), {
+        Position = UDim2_fromOffset(90, 201)
+    }):Play();
+    u825:ClearAllChildren();
+    local math_min_ret = math.min(12, u173);
+    u826.Text = math_min_ret == 0 and "Reach 90% to score your first match." or (u173 > 12 and "Last 12 colors matched" or "Colors matched");
+
+    for i = 1, math_min_ret do
+        local v832 = box(u825, (i - (math_min_ret + 1) / 2) * 39 + 250, 20, 0, 0, u678.colors[u173 - math_min_ret + i], 20, 50);
+        v832:SetAttribute("Paint", true);
+        v832.AnchorPoint = Vector2_new(0.5, 0.5);
+        local v833 = {
+            Transparency = 0.85,
+            Thickness = 1,
+            Color = u2
+        };
+        local UIStroke4 = Instance.new("UIStroke");
+
+        for i2, v in v833 do
+            UIStroke4[i2] = v;
+        end;
+
+        UIStroke4.Parent = v832;
+        TweenService:Create(v832, TweenInfo.new(0.24, Enum.EasingStyle.Back, Enum.EasingDirection.Out, 0, false, i * 0.045 + 0.12), {
+            Size = UDim2_fromOffset(32, 32)
+        }):Play();
+    end;
+
+    task.spawn(function() -- Line: 1844
+        -- upvalues: u819 (ref), u828 (ref), u829 (copy), u823 (ref), u830 (copy), RunService (ref), u831 (copy), u821 (ref), TweenService (ref)
+        local os_clock_ret = os.clock();
+
+        while u819.Visible and u828 == u829 do
+            local v834 = (os.clock() - os_clock_ret) / 0.8;
+            local math_min_ret2 = math.min(1, v834);
+            u823.Text = math.round(u830 * (1 - (1 - math_min_ret2) ^ 3)) .. " points";
+
+            if math_min_ret2 >= 1 then
+                if u831 then
+                    u823.TextColor3 = u821;
+                    u823.TextSize = 63;
+                    TweenService:Create(u823, TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), {
+                        TextSize = 56
+                    }):Play();
+                end;
+
+                return;
+            end;
+
+            RunService.RenderStepped:Wait();
+        end;
+    end);
+end;
+
+RunService.Heartbeat:Connect(function() -- Line: 1857
+    -- upvalues: u169 (ref), u135 (ref), u678 (copy), u170 (ref), u138 (ref), chime (copy)
+    if not (u169 and (not u135 and u678.run)) then
+        return;
+    end;
+
+    local v835 = u170 - os.clock();
+    local math_clamp_ret = math.clamp(v835, 0, 60);
+    u678.tick(math_clamp_ret);
+
+    if math_clamp_ret <= 0 then
+        u135 = true;
+        u138 = nil;
+        u678.finish();
+        chime();
+    end;
+end);
+local v912 = (function() -- Line: 1867, Name: makeMirror
+    -- upvalues: label (copy), Frame5 (copy), u67 (copy), Color3_fromRGB (copy), card (copy), box (copy), u1 (copy), u3 (copy), u2 (copy), image (copy), u157 (copy), UDim2_fromOffset (copy), surface (copy), u187 (copy), PaintLibrary (copy), u136 (ref), resize (copy), u61 (copy), u142 (ref), u154 (copy), u155 (copy), u135 (ref), RunService (copy), math_clamp (copy), u601 (copy), Vector2_new (copy), u605 (ref)
+    local u836 = label(Frame5, "", 8, 0, 500, 35, 20, u67, true, true);
+    local u837 = label(Frame5, "LIVE", 535, 0, 174, 35, 15, Color3_fromRGB(18, 134, 103), true);
+    local v838 = card(Frame5, 0, 41, 720, 74, 7);
+    local u839 = box(v838, 13, 11, 52, 52, u1, 9, 10);
+    u839:SetAttribute("Paint", true);
+    label(v838, "MAKE THIS COLOR", 80, 9, 190, 14, 11, u3, true, true);
+    local u840 = label(v838, "", 80, 23, 310, 28, 21, u2, true, true);
+    local u841 = label(v838, "", 80, 50, 180, 16, 12, u3, false, true);
+    local u842 = label(v838, "", 410, 12, 285, 50, 17, u3, true);
+    local u843 = card(Frame5, 0, 124, 720, 464, 3);
+    u843:SetAttribute("KeepLight", true);
+    local v844 = image(u843, 0, 0, 720, 464, 540, 348, 6);
+    local u845 = box(u843, 500, 130, 92, 92, u1, 0, 7);
+    label(u843, "TARGET", 484, 99, 124, 27, 12, u3, true);
+    local v846 = {
+        BackgroundTransparency = 1,
+        ZIndex = 24,
+        Visible = false,
+        ImageContent = Content.fromObject(u157),
+        Size = UDim2_fromOffset(90, 221)
+    };
+    local ImageLabel2 = Instance.new("ImageLabel");
+
+    for i, v in v846 do
+        ImageLabel2[i] = v;
+    end;
+
+    ImageLabel2.Parent = u843;
+    local u847, u848, u849, _, u850, u851, _, u852 = surface(v844, true, u843);
+    local u853 = {};
+    local u854 = false;
+    local u855 = 0;
+
+    for i, v in u187 do
+        local v856 = v[2]:Clone();
+        v856.Parent = Frame5;
+        v856.Position = v[1].Position;
+        u853[i] = label(box(v856, 29, 0, 39, 19, u2, 10, 12), "", 0, 0, 39, 19, 10, u1, true);
+    end;
+
+    local u857 = label(box(Frame5, 0, 714, 720, 46, Color3_fromRGB(244, 245, 248), 12, 9), "", 0, 0, 720, 46, 16, u3, true);
+    local u858 = nil;
+    local u859 = nil;
+    local u860 = nil;
+    local u861 = nil;
+    local u862 = nil;
+    local u863 = nil;
+    local u864 = nil;
+    local u865 = 0.28;
+    local u866 = 0;
+
+    local function setRecipe(p867) -- Line: 1891
+        -- upvalues: u861 (ref), PaintLibrary (ref), u136 (ref), u850 (copy), u847 (copy), ImageLabel2 (copy), u862 (ref), u853 (copy), u848 (copy), u851 (copy), u842 (copy), u857 (copy), u836 (copy)
+        local v868 = p867[10];
+        u861 = PaintLibrary.mix(p867, u136);
+        u850(v868 == 0);
+
+        if v868 == 0 then
+            u847();
+            ImageLabel2.Visible = false;
+            u862 = nil;
+        end;
+
+        local v869 = 0;
+
+        for i = 1, 9 do
+            local v870 = p867[i];
+            u853[i].Parent.Visible = v870 > 0;
+            u853[i].Text = "×" .. v870;
+
+            if v868 == 0 and v870 > 0 then
+                u848(i);
+            end;
+
+            v869 = v869 + v870;
+            local _ = i;
+        end;
+
+        if v868 == 10 then
+            u851();
+        elseif v868 > 0 then
+            u848(v868);
+        end;
+
+        u842.Text = v869 == 0 and "Choosing colors" or "Mixing";
+        u857.Text = v869 == 0 and "Waiting for the first drop" or "Watching " .. u836.Text .. " mix";
+    end;
+
+    local function u873(p871, p872) -- Line: 1908
+        -- upvalues: Frame5 (ref), resize (ref), u858 (ref), u859 (ref), u860 (ref), u862 (ref), u863 (ref), u864 (ref), u865 (ref), u866 (ref), u836 (copy), u837 (copy), u61 (ref), u839 (copy), u142 (ref), u845 (copy), u840 (copy), u154 (ref), u841 (copy), u155 (ref), setRecipe (copy)
+        Frame5.Visible = true;
+        resize();
+        u858 = {};
+        u859 = 1;
+        u860 = nil;
+        u862 = nil;
+        u863 = 0;
+        u864 = 0;
+        u865 = p872 and 0.8 or 0.28;
+        u866 = 0;
+        u836.Text = p871;
+        u837.Text = u61.bot and "PRACTICE" or (p872 and "●  GLOBAL" or "●  LIVE");
+        u839.BackgroundColor3 = u142;
+        u845.BackgroundColor3 = u142;
+        u840.Text = u154.Text;
+        u841.Text = u155.Text;
+        setRecipe((table.create(10, 0)));
+    end;
+
+    local function simulate(u874, u875) -- Line: 1916
+        -- upvalues: u61 (ref), Frame5 (ref), u135 (ref), u858 (ref)
+        task.spawn(function() -- Line: 1917
+            -- upvalues: u61 (ref), u874 (copy), Frame5 (ref), u135 (ref), u875 (copy), u858 (ref)
+            local table_create_ret = table.create(10, 0);
+
+            local function running() -- Line: 1919
+                -- upvalues: u61 (ref), u874 (ref), Frame5 (ref), u135 (ref)
+                local v876;
+
+                if u61.token == u874 then
+                    v876 = Frame5.Visible and not u135;
+                else
+                    v876 = false;
+                end;
+
+                return v876;
+            end;
+
+            for i = 1, 9 do
+                local v877 = i;
+
+                for i2 = 1, u875[i] do
+                    task.wait(0.26);
+                    local v878;
+
+                    if u61.token == u874 then
+                        v878 = Frame5.Visible and not u135;
+                    else
+                        v878 = false;
+                    end;
+
+                    if not v878 then
+                        return;
+                    end;
+
+                    table_create_ret[v877] = table_create_ret[v877] + 1;
+                    table_create_ret[10] = v877;
+                    table.insert(u858, table.clone(table_create_ret));
+                    local _ = i2;
+                end;
+            end;
+
+            for i = 1, 9 do
+                local v879;
+
+                if u61.token == u874 then
+                    v879 = Frame5.Visible and not u135;
+                else
+                    v879 = false;
+                end;
+
+                if not v879 then
+                    return;
+                end;
+
+                local v880 = i;
+
+                for i2 = 0, 39 do
+                    local v881;
+
+                    if u61.token == u874 then
+                        v881 = Frame5.Visible and not u135;
+                    else
+                        v881 = false;
+                    end;
+
+                    if not v881 then
+                        return;
+                    end;
+
+                    local v882 = i2 * 3.141592653589793 / 20;
+                    local v883 = math.sin(v882 * 2 + v880) * 62 + 208;
+                    local v884 = 165 - math.cos(v882) * 58;
+                    local Vector3_new_ret = Vector3.new(v883, v884, i2 == 0 and 0 or 1);
+                    table.insert(u858, Vector3_new_ret);
+                    task.wait(0.037);
+                    local _ = i2;
+                end;
+
+                task.wait(0.4);
+            end;
+        end);
+    end;
+
+    RunService.RenderStepped:Connect(function(p885) -- Line: 1939
+        -- upvalues: Frame5 (ref), u135 (ref), u858 (ref), u859 (ref), u866 (ref), u865 (ref), math_clamp (ref), u601 (ref), u855 (ref), u854 (ref), u852 (copy), setRecipe (copy), u860 (ref), Vector2_new (ref), u849 (copy), u861 (ref), u863 (ref), u864 (ref), ImageLabel2 (copy), u862 (ref), UDim2_fromOffset (ref)
+        if not Frame5.Visible or u135 then
+            return;
+        end;
+
+        local v886 = #u858 - u859 + 1;
+        local v887;
+
+        if v886 > 0 then
+            local v888 = u866 + p885 * math_clamp(v886 / u865, 40, 260);
+            v887 = math.min(8, v888) or 0;
+        else
+            v887 = 0;
+        end;
+
+        u866 = v887;
+        local os_clock_ret = os.clock();
+        local v889 = true;
+
+        if u601.slow then
+            local v890;
+
+            if u601.used > 0.018 then
+                v890 = u855 < 2;
+            else
+                v890 = false;
+            end;
+
+            u855 = v890 and u855 + 1 or 0;
+
+            if v890 then
+                v889 = false;
+            elseif u854 then
+                u852();
+                u854 = false;
+                v889 = false;
+            end;
+        end;
+
+        local v891;
+
+        if v889 then
+            local v892 = u601.slow and 6 or 4;
+            local math_floor_ret = math.floor(u866);
+            v891 = math.min(v892, math_floor_ret) or 0;
+        else
+            v891 = 0;
+        end;
+
+        for i = 1, v891 do
+            if i > 1 and os.clock() - os_clock_ret + u601.used > (u601.slow and 0.02 or 0.012) then
+                break;
+            end;
+
+            u866 = u866 - 1;
+            local v893 = u858[u859];
+
+            if not v893 then
+                break;
+            end;
+
+            u859 = u859 + 1;
+
+            if u601.slow and (#u858 - u859 > 90 and (type(v893) ~= "table" and (v893.Z == 1 and (type(u858[u859]) ~= "table" and u858[u859].Z == 1)))) then
+                v893 = u858[u859];
+                u859 = u859 + 1;
+            end;
+
+            local v894;
+
+            if type(v893) == "table" then
+                setRecipe(v893);
+                u860 = nil;
+                v894 = i;
+            else
+                local v895 = Vector2_new(v893.X, v893.Y);
+
+                if u860 and v893.Z == 1 then
+                    local v896 = v895 - u860;
+
+                    if v896.Magnitude > 0.01 then
+                        if v896.Magnitude > 12 then
+                            v896 = v896.Unit * 12;
+                        end;
+
+                        if u849(math.round(v895.X), math.round(v895.Y), v896.X, v896.Y, u861) then
+                            u854 = true;
+                        end;
+
+                        u863 = math_clamp(v896.X * 2, -32, 32);
+                    end;
+                end;
+
+                u860 = v895;
+                u864 = os.clock();
+                v894 = i;
+            end;
+        end;
+
+        if u859 > #u858 then
+            u858 = {};
+            u859 = 1;
+        end;
+
+        if u854 and (v889 and (not u601.slow or os.clock() - os_clock_ret + u601.used < 0.014)) then
+            u852();
+            u854 = false;
+        end;
+
+        local v897 = u601;
+        v897.used = v897.used + (os.clock() - os_clock_ret);
+        local v898;
+
+        if u860 == nil then
+            v898 = false;
+        else
+            v898 = os.clock() - u864 < 0.65;
+        end;
+
+        ImageLabel2.Visible = v898;
+
+        if ImageLabel2.Visible then
+            u862 = (u862 or u860):Lerp(u860, (math.min(1, p885 * 22)));
+            local v899 = ImageLabel2;
+            v899.Rotation = v899.Rotation + (u863 - ImageLabel2.Rotation) * 0.25;
+            local math_rad_ret = math.rad(ImageLabel2.Rotation);
+            ImageLabel2.Position = UDim2_fromOffset(u862.X * 720 / 540 - 45 + math.cos(math_rad_ret) * 26 - math.sin(math_rad_ret) * 102, u862.Y * 464 / 348 - 110 + math.sin(math_rad_ret) * 26 + math.cos(math_rad_ret) * 102);
+        end;
+    end);
+
+    return function(p900, u901, u902) -- Line: 1984
+        -- upvalues: ImageLabel2 (copy), u873 (copy), Frame5 (ref), u605 (ref), resize (ref), u842 (copy), u857 (copy), u61 (ref), u843 (copy), u67 (ref), u858 (ref), u135 (ref)
+        if p900 == "pause" then
+            ImageLabel2.Visible = false;
+
+            return;
+        end;
+
+        if p900 == "begin" then
+            u873(u901, u902);
+
+            return;
+        end;
+
+        if p900 ~= "end" then
+            if p900 == "ready" then
+                u842.Text = "Locked in";
+                u857.Text = "Mix submitted";
+
+                if Frame5.Visible and u61.stageApi then
+                    u61.stageApi.stamp(u843, u67);
+
+                    return;
+                end;
+            elseif u901 == u61.token and Frame5.Visible then
+                if p900 == "paint" then
+                    table.insert(u858, u902);
+
+                    return;
+                end;
+
+                if p900 == "motion" then
+                    for _, v in u902 do
+                        table.insert(u858, v);
+                    end;
+
+                    return;
+                end;
+
+                if p900 == "practice" then
+                    task.spawn(function() -- Line: 1917
+                        -- upvalues: u61 (ref), u901 (copy), Frame5 (ref), u135 (ref), u902 (copy), u858 (ref)
+                        local table_create_ret = table.create(10, 0);
+
+                        local function _() -- Line: 1919
+                            -- upvalues: u61 (ref), u901 (ref), Frame5 (ref), u135 (ref)
+                            local v903;
+
+                            if u61.token == u901 then
+                                v903 = Frame5.Visible and not u135;
+                            else
+                                v903 = false;
+                            end;
+
+                            return v903;
+                        end;
+
+                        for i = 1, 9 do
+                            local v904 = i;
+
+                            for i2 = 1, u902[i] do
+                                task.wait(0.26);
+                                local v905;
+
+                                if u61.token == u901 then
+                                    v905 = Frame5.Visible and not u135;
+                                else
+                                    v905 = false;
+                                end;
+
+                                if not v905 then
+                                    return;
+                                end;
+
+                                table_create_ret[v904] = table_create_ret[v904] + 1;
+                                table_create_ret[10] = v904;
+                                table.insert(u858, table.clone(table_create_ret));
+                                local _ = i2;
+                            end;
+                        end;
+
+                        for i = 1, 9 do
+                            local v906;
+
+                            if u61.token == u901 then
+                                v906 = Frame5.Visible and not u135;
+                            else
+                                v906 = false;
+                            end;
+
+                            if not v906 then
+                                return;
+                            end;
+
+                            local v907 = i;
+
+                            for i2 = 0, 39 do
+                                local v908;
+
+                                if u61.token == u901 then
+                                    v908 = Frame5.Visible and not u135;
+                                else
+                                    v908 = false;
+                                end;
+
+                                if not v908 then
+                                    return;
+                                end;
+
+                                local v909 = i2 * 3.141592653589793 / 20;
+                                local v910 = math.sin(v909 * 2 + v907) * 62 + 208;
+                                local v911 = 165 - math.cos(v909) * 58;
+                                local Vector3_new_ret = Vector3.new(v910, v911, i2 == 0 and 0 or 1);
+                                table.insert(u858, Vector3_new_ret);
+                                task.wait(0.037);
+                                local _ = i2;
+                            end;
+
+                            task.wait(0.4);
+                        end;
+                    end);
+                end;
+            end;
+
+            return;
+        end;
+
+        Frame5.Visible = false;
+        u605 = {};
+        resize();
+    end;
+end)();
+local v913 = label(Frame4, "", 0, 714, 720, 46, 19, u2, true);
+v913.Visible = false;
+local u916 = {
+    root = Frame4,
+    rival = Frame5,
+    card = card,
+    box = box,
+    label = label,
+    celebrate = celebrate,
+    head = u152,
+    bg = Frame,
+    duel = u61,
+    banner = u177,
+    controls = Frame12,
+    submitText = u735,
+    bestText = u156,
+    tip = u181,
+    canvas = v127,
+    lockNotice = v913,
+    mirror = v912,
+    start = start,
+    play = play,
+    chime = chime,
+
+    setModal = function(p914) -- Line: 2002, Name: setModal
+        -- upvalues: u135 (ref), u138 (ref)
+        u135 = p914;
+
+        if p914 then
+            u138 = nil;
+        end;
+    end,
+
+    isModal = function() -- Line: 2002, Name: isModal
+        -- upvalues: u135 (ref)
+        return u135;
+    end,
+
+    setDone = function(p915) -- Line: 2002, Name: setDone
+        -- upvalues: u133 (ref)
+        u133 = p915;
+    end,
+
+    isRush = function() -- Line: 2002, Name: isRush
+        -- upvalues: u169 (ref)
+        return u169;
+    end,
+
+    index = function() -- Line: 2003, Name: index
+        -- upvalues: u132 (ref)
+        return u132;
+    end,
+
+    color = function() -- Line: 2003, Name: color
+        -- upvalues: u142 (ref)
+        return u142;
+    end,
+
+    title = function() -- Line: 2003, Name: title
+        -- upvalues: u154 (copy)
+        return u154.Text;
+    end,
+
+    hex = function() -- Line: 2003, Name: hex
+        -- upvalues: u155 (copy)
+        return u155.Text;
+    end,
+
+    clearOut = function() -- Line: 2003, Name: clearOut
+        -- upvalues: u605 (ref)
+        u605 = {};
+    end
+};
+local v917, v918, v919 = button(u177, "Duels", 151, 3, 95, 34, true, function() -- Line: 2004
+    -- upvalues: u916 (copy)
+    u916.open();
+end);
+local u920 = v917;
+local u921 = v919;
+u916.caption = v918;
+u61.stageApi = u916;
+u189:GetPropertyChangedSignal("Text"):Connect(function() -- Line: 2006
+    -- upvalues: u920 (ref), u169 (ref), u921 (ref)
+    u920.Visible = not u169;
+    u921.Visible = not u169;
+end);
+require(script:WaitForChild("DuelStage"))(u916);
+require(script:WaitForChild("DarkMode"))(ScreenGui, u61);
+start(u143 and math.random(1, u100) or 1);
